@@ -1,0 +1,23 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["Inquiry and product need"]
+  class n0 gate;
+  n1["RFQ and supplier selection"]
+  class n1 task;
+  n0 --> n1
+  n2["Purchase request and approval"]
+  class n2 task;
+  n1 --> n2
+  n3["PO and confirmation"]
+  class n3 task;
+  n2 --> n3
+  n4["Documents and shipment"]
+  class n4 task;
+  n3 --> n4
+  n5["Delivery and reconciliation"]
+  class n5 task;
+  n4 --> n5
+  n6["Reports and audit retention"]
+  class n6 gate;
+  n5 --> n6

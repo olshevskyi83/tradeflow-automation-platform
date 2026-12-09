@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "tradeflow_po_id": "PO-TEST-1",
+  "erp_order_id": "ERP-TEST-1",
+  "erp_revision": "3",
+  "status": "accepted",
+  "updated_at_utc": "2026-12-07T12:10:00Z"
+}

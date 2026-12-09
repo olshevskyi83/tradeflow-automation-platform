@@ -1,0 +1,192 @@
+erDiagram
+    app_user {
+        UUID organization_id
+        VARCHAR_320 email
+        VARCHAR_200 display_name
+        TEXT password_hash
+        BOOLEAN active
+        INTEGER failed_logins
+        TIMESTAMP locked_until
+        UUID id PK
+    }
+    audit_event {
+        UUID organization_id
+        UUID actor_id
+        VARCHAR_30 actor_type
+        VARCHAR_100 action
+        VARCHAR_100 entity_type
+        UUID entity_id
+        VARCHAR_30 outcome
+        VARCHAR_64 correlation_id
+    }
+    authentication_session {
+        UUID organization_id
+        UUID user_id
+        VARCHAR_64 token_hash
+        VARCHAR_64 csrf_hash
+        TIMESTAMP created_at
+        TIMESTAMP expires_at
+        TIMESTAMP revoked_at
+        UUID id PK
+    }
+    currency {
+        VARCHAR_3 code PK
+        VARCHAR_80 name
+        INTEGER minor_units
+        BOOLEAN active
+    }
+    exchange_rate {
+        VARCHAR_3 base_code
+        VARCHAR_3 quote_code
+        NUMERIC_24,_10 rate
+        DATE effective_date
+        VARCHAR_100 source
+        TIMESTAMP imported_at
+        UUID id PK
+    }
+    integration_connection {
+        UUID organization_id
+        VARCHAR_50 kind
+        VARCHAR_100 partner_id
+        VARCHAR_250 secret_ref
+        VARCHAR_30 status
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    integration_execution {
+        UUID organization_id
+        UUID connection_id
+        VARCHAR_150 external_key
+        VARCHAR_30 outcome
+        INTEGER retry_count
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    notification {
+        UUID organization_id
+        VARCHAR_120 event_key
+        VARCHAR_100 recipient_role
+        VARCHAR_100 template_id
+        VARCHAR_30 status
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    organization {
+        VARCHAR_200 name
+        VARCHAR_100 legal_id
+        BOOLEAN active
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    permission {
+        VARCHAR_100 code
+        VARCHAR_250 description
+        UUID id PK
+    }
+    product {
+        UUID organization_id
+        VARCHAR_100 sku
+        VARCHAR_500 description
+        VARCHAR_20 unit
+        VARCHAR_20 hs_code
+        BOOLEAN active
+        UUID id PK
+        TIMESTAMP created_at
+    }
+    product_price {
+        UUID organization_id
+        UUID supplier_product_id
+        NUMERIC_18,_4 amount
+        VARCHAR_3 currency_code
+        NUMERIC_18,_3 minimum_order_quantity
+        INTEGER lead_days
+        DATE valid_from
+        DATE valid_to
+    }
+    role {
+        UUID organization_id
+        VARCHAR_100 name
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    role_permission {
+        UUID role_id PK
+        UUID permission_id PK
+    }
+    supplier {
+        UUID organization_id
+        VARCHAR_200 name
+        VARCHAR_100 external_id
+        VARCHAR_2 country
+        VARCHAR_3 currency_code
+        BOOLEAN active
+        UUID id PK
+        TIMESTAMP created_at
+    }
+    supplier_contact {
+        UUID organization_id
+        UUID supplier_id
+        VARCHAR_200 name
+        VARCHAR_320 email
+        BOOLEAN active
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    supplier_product {
+        UUID organization_id
+        UUID supplier_id
+        UUID product_id
+        VARCHAR_100 supplier_sku
+        BOOLEAN active
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    user_role {
+        UUID organization_id PK
+        UUID user_id PK
+        UUID role_id PK
+    }
+    workflow_execution {
+        UUID organization_id
+        VARCHAR_80 kind
+        VARCHAR_64 correlation_id
+        VARCHAR_30 state
+        INTEGER attempts
+        UUID id PK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+    organization ||--o{ app_user : references
+    organization ||--o{ audit_event : references
+    organization ||--o{ authentication_session : references
+    app_user ||--o{ authentication_session : references
+    currency ||--o{ exchange_rate : references
+    currency ||--o{ exchange_rate : references
+    organization ||--o{ integration_connection : references
+    integration_connection ||--o{ integration_execution : references
+    organization ||--o{ integration_execution : references
+    organization ||--o{ notification : references
+    organization ||--o{ product : references
+    currency ||--o{ product_price : references
+    organization ||--o{ product_price : references
+    supplier_product ||--o{ product_price : references
+    organization ||--o{ role : references
+    permission ||--o{ role_permission : references
+    role ||--o{ role_permission : references
+    currency ||--o{ supplier : references
+    organization ||--o{ supplier : references
+    organization ||--o{ supplier_contact : references
+    supplier ||--o{ supplier_contact : references
+    organization ||--o{ supplier_product : references
+    product ||--o{ supplier_product : references
+    supplier ||--o{ supplier_product : references
+    role ||--o{ user_role : references
+    app_user ||--o{ user_role : references
+    organization ||--o{ workflow_execution : references

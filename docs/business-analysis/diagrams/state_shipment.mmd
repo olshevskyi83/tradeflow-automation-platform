@@ -1,0 +1,33 @@
+stateDiagram-v2
+  state "Planned" as S0
+  state "Booked" as S1
+  state "Awaiting Pickup" as S2
+  state "Picked Up" as S3
+  state "Loaded" as S4
+  state "Departed" as S5
+  state "In Transit" as S6
+  state "Arrived" as S7
+  state "Customs Hold" as S8
+  state "Customs Cleared" as S9
+  state "Out for Delivery" as S10
+  state "Delivered" as S11
+  state "Exception" as S12
+  state "Cancelled" as S13
+  [*] --> S0
+  S0 --> S1: Booking confirmed
+  S1 --> S2: Cargo ready
+  S2 --> S3: Pickup proof
+  S3 --> S4: Load event
+  S4 --> S5: Departure event
+  S5 --> S6: Transit event
+  S6 --> S7: Arrival event
+  S6 --> S8: Hold event
+  S7 --> S8: Hold event
+  S8 --> S9: Clearance proof
+  S7 --> S9: Clearance recorded
+  S9 --> S10: Final-mile event
+  S10 --> S11: Proof of delivery
+  S6 --> S12: Critical non-hold disruption
+  S12 --> S6: Recovery accepted
+  S0 --> S13: Cancel plan
+  S1 --> S13: Cancel booking

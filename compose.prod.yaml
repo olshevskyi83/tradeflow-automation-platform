@@ -1,0 +1,228 @@
+name: tradeflow-prod
+
+x-backend-env: &backend-env
+  TRADEFLOW_ENVIRONMENT: production
+  TRADEFLOW_DATABASE_URL: postgresql+psycopg://${TRADEFLOW_DB_APP_USER:-tradeflow_app}:${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}@db:5432/tradeflow
+  TRADEFLOW_COOKIE_SECURE: "true"
+  TRADEFLOW_TRUSTED_HOSTS: '["localhost", "127.0.0.1", "web", "backend"]'
+  TRADEFLOW_ALLOWED_ORIGINS: '["https://localhost:8443"]'
+  TRADEFLOW_EXPOSE_API_DOCS: "false"
+  TRADEFLOW_SEED_ENABLED: "false"
+  TRADEFLOW_DOCUMENT_ROOT: /var/lib/tradeflow/documents
+  TRADEFLOW_INTEGRATION_ROOT: /var/lib/tradeflow/integrations
+  TRADEFLOW_INTEGRATION_SECRET_KEY: ${TRADEFLOW_INTEGRATION_SECRET_KEY:?set TRADEFLOW_INTEGRATION_SECRET_KEY}
+  TRADEFLOW_INTEGRATION_ALLOWED_HOSTS: '["supplier-api-sim"]'
+  TRADEFLOW_OPERATIONS_ENABLED: "true"
+  TRADEFLOW_SMTP_ENABLED: ${TRADEFLOW_SMTP_ENABLED:-false}
+  TRADEFLOW_SMTP_HOST: ${TRADEFLOW_SMTP_HOST:-smtp.tradeflow.invalid}
+  TRADEFLOW_SMTP_PORT: ${TRADEFLOW_SMTP_PORT:-2525}
+  TRADEFLOW_SMTP_FROM: ${TRADEFLOW_SMTP_FROM:-notifications@tradeflow.invalid}
+  TRADEFLOW_SMTP_RECIPIENT_ALLOWLIST: '["tradeflow.invalid", "example.invalid"]'
+  TRADEFLOW_SMTP_ALLOW_EXTERNAL_RECIPIENTS: "false"
+  TRADEFLOW_RETENTION_DELETION_ENABLED: "false"
+  TRADEFLOW_BACKUP_STATE_PATH: /var/lib/tradeflow/backups/last-backup.json
+  TZ: UTC
+
+x-app-defaults: &app-defaults
+  build:
+    context: .
+    dockerfile: infrastructure/docker/backend.Dockerfile
+    target: runtime
+  image: tradeflow-backend:phase9
+  environment: *backend-env
+  networks: [internal]
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  stop_grace_period: 30s
+
+services:
+  db:
+    image: postgres:17.7
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${TRADEFLOW_DB_ADMIN_PASSWORD:?set TRADEFLOW_DB_ADMIN_PASSWORD}
+      POSTGRES_DB: postgres
+      POSTGRES_APP_USER: ${TRADEFLOW_DB_APP_USER:-tradeflow_app}
+      POSTGRES_APP_PASSWORD: ${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}
+      POSTGRES_APP_DB: tradeflow
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init-app.sh:/docker-entrypoint-initdb.d/init-app.sh:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    shm_size: 256mb
+    stop_grace_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2g
+
+  migrate:
+    <<: *app-defaults
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    <<: *app-defaults
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+      - backup_data:/var/lib/tradeflow/backups
+    networks: [internal, edge]
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2g
+
+  document-worker:
+    <<: *app-defaults
+    healthcheck:
+      disable: true
+    command: ["python", "-m", "backend.app.documents.worker"]
+    environment:
+      <<: *backend-env
+      TRADEFLOW_DOCUMENT_WORKER_ID: document-worker-1
+      TRADEFLOW_DOCUMENT_WORKER_POLL_SECONDS: "2.0"
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+
+  integration-worker:
+    <<: *app-defaults
+    healthcheck:
+      disable: true
+    command: ["python", "-m", "backend.app.integrations.worker"]
+    environment:
+      <<: *backend-env
+      TRADEFLOW_INTEGRATION_WORKER_ID: integration-worker-1
+      TRADEFLOW_INTEGRATION_WORKER_POLL_SECONDS: "3.0"
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+
+  operations-worker:
+    <<: *app-defaults
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c "import os,sys,time;p='/tmp/tradeflow-ops.heartbeat';sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<120 else 1)"
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    command: ["python", "-m", "backend.app.operations.worker"]
+    environment:
+      <<: *backend-env
+      TRADEFLOW_OPERATIONS_WORKER_ID: operations-worker-1
+      TRADEFLOW_OPERATIONS_POLL_SECONDS: "5.0"
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+      - backup_data:/var/lib/tradeflow/backups
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512m
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.prod.Dockerfile
+      target: runtime
+    image: tradeflow-frontend:phase9
+    ports:
+      - "${TRADEFLOW_PROD_BIND:-127.0.0.1}:8080:8080"
+    networks: [edge]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=32m
+      - /var/run:size=4m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "SETGID", "SETUID", "NET_BIND_SERVICE"]
+    stop_grace_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256m
+
+  # Local verification only: the `simulators` profile keeps synthetic providers off production.
+  smtp-sink:
+    profiles: ["simulators"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["python", "-m", "simulators.smtp_sink.app"]
+    environment:
+      SMTP_SINK_PORT: "2525"
+      SMTP_SINK_DIR: /var/lib/tradeflow/smtp-spool
+    volumes:
+      - smtp_spool:/var/lib/tradeflow/smtp-spool
+    networks: [internal]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128m
+
+volumes:
+  postgres_data:
+  document_data:
+  integration_data:
+  backup_data:
+  smtp_spool:
+
+networks:
+  edge:
+    driver: bridge
+  internal:
+    driver: bridge
+    internal: true
+

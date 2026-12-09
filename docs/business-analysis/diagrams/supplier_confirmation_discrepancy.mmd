@@ -1,0 +1,21 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["Sent PO"]
+  class n0 gate;
+  n1["Supplier acknowledgement"]
+  class n1 task;
+  n0 --> n1
+  n2["Compare line values"]
+  class n2 task;
+  n1 --> n2
+  n3["Confirm or flag discrepancy"]
+  class n3 task;
+  n2 --> n3
+  n4["Human resolution"]
+  class n4 task;
+  n3 --> n4
+  n5["Record accepted revision"]
+  class n5 gate;
+  n4 --> n5
+  n4 -. exception / rework .-> n1

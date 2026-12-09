@@ -1,0 +1,24 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["PDF or XLSX receipt"]
+  class n0 gate;
+  n1["Hash and quarantine checks"]
+  class n1 task;
+  n0 --> n1
+  n2["CPU extraction"]
+  class n2 task;
+  n1 --> n2
+  n3["Normalize fields"]
+  class n3 task;
+  n2 --> n3
+  n4["Validate PO and totals"]
+  class n4 task;
+  n3 --> n4
+  n5["Human review"]
+  class n5 task;
+  n4 --> n5
+  n6["Approve or reject"]
+  class n6 gate;
+  n5 --> n6
+  n5 -. exception / rework .-> n1

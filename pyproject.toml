@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+[project]
+name = "tradeflow-automation-platform"
+version = "0.0.1"
+description = "Private TradeFlow database-backed API foundation"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "fastapi==0.165.2",
+    "uvicorn==0.38.0",
+    "pydantic-settings==2.14.2",
+    "python-json-logger==4.0.0",
+    "sqlalchemy==2.0.59",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.9",
+    "argon2-cffi==25.1.0",
+    "pypdf==7.3.0",
+    "reportlab==5.1.3",
+    "pillow==13.0.0",
+    "pypdfium2==5.15.2",
+    "pytesseract==0.3.13",
+    "openpyxl==3.1.5",
+    "python-multipart==0.0.34",
+    "httpx==0.29.0",
+    "paramiko==5.1.0",
+]
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6", "pip-audit==2.10.1", "pytest-cov==7.1.0"]
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+[tool.ruff.lint.per-file-ignores]
+"scripts/record_td002_regression_evidence.py" = ["E501"] # Register prose is matched verbatim
+"scripts/record_demo_support_debt.py" = ["E501"] # Register prose is matched verbatim
+"scripts/resolve_phase6_debt.py" = ["E501"]
+"scripts/resolve_phase10_debt.py" = ["E501"]
+"scripts/register_phase10_secret_finding.py" = ["E501"] # Register prose is matched verbatim # Register prose is matched verbatim
+"scripts/generate_phase10_ocr_dataset.py" = ["E501"] # Documented dataset ground truth # Exact register prose
+"scripts/build_phase6_module_reports.py" = ["E501"] # Report prose lines
+"scripts/phase6_report_content_a.py" = ["E501"] # Report prose lines
+"scripts/phase6_report_content_b.py" = ["E501"] # Report prose lines
+"scripts/benchmark_phase6.py" = ["B023"] # Closures intentionally capture benchmark loop state
+"scripts/append_phase6_traceability.py" = ["E501"] # Long traceability table rows
+"scripts/build_phase6_manifest.py" = ["E501"] # Artefact paths are exact
+"scripts/wrap_phase6_migration.py" = ["E501"] # Exact generated literals are matched verbatim
+"backend/app/api/procurement.py" = ["B008"] # FastAPI dependency defaults are idiomatic
+"backend/app/api/logistics.py" = ["B008"] # FastAPI dependency defaults are idiomatic
+"backend/app/api/reporting.py" = ["B008"] # FastAPI dependency defaults are idiomatic
+"scripts/register_phase7_debt.py" = ["E501"] # Register prose is matched verbatim
+"backend/app/reporting/metrics.py" = ["E501"] # Metric definition prose is matched verbatim
+"scripts/route_phase8_evidence.py" = ["E501"] # Exact generated spec literals are matched verbatim
+"scripts/wire_phase8_frontend.py" = ["E501"] # Exact JSX literals are matched verbatim
+"scripts/resolve_phase8_debt.py" = ["E501"] # Register prose is matched verbatim
+"scripts/render_phase8_report.py" = ["E501"] # Report title literals
+"scripts/cleanup_phase8_benchmark.py" = ["E501"] # SQL filter literals
+"scripts/format_phase7_migration.py" = ["E501"] # Exact generated literals are matched verbatim
+"scripts/build_phase1_*.py" = ["E501"] # Compact reference data rows are intentionally long.
+"docs/specifications/build_traceability.py" = ["E501"] # Generated traceability rows.
+"scripts/update_phase5_docs.py" = ["E501"] # Long changelog and specification paragraphs.

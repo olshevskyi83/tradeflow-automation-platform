@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "tradeflow_po_id": "PO-TEST-1",
+  "revision": 1,
+  "supplier_id": "SUP-TEST-1",
+  "currency": "USD",
+  "lines": [
+    {
+      "line_id": "1",
+      "sku": "SKU-A1",
+      "quantity": "10",
+      "unit": "EA",
+      "unit_price": "12.50"
+    }
+  ],
+  "total": "125.00",
+  "approved_at_utc": "2026-12-07T11:00:00Z"
+}

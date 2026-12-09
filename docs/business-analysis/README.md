@@ -1,0 +1,3 @@
+# Business analysis — internal Phase 1 reference baseline
+
+The 28-step lifecycle, AS-IS/TO-BE models, RACI, 39-entity domain catalog, 55 state transitions, 26 rules, 24 exceptions, 22 synthetic scenarios, KPIs, integration contracts, assumptions, and client checklist are reference designs. They are locally validated documentation, not observations of the client organization operations. Begin with `BUSINESS_PROCESS_ANALYSIS.md`; use `CLIENT_CONFIRMATION_CHECKLIST.md` to replace assumptions with confirmed client decisions. Versioned Mermaid/BPMN sources and SVG/PNG exports are under `diagrams/` and `bpmn/`.

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradeflow.example/schemas/supplier_catalog/1.0",
+  "title": "TradeFlow reference supplier_catalog 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "supplier_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+    },
+    "as_of_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "supplier_sku": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "HKD",
+              "CNY"
+            ]
+          },
+          "lead_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "effective_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "supplier_sku",
+          "description",
+          "unit",
+          "unit_price",
+          "currency",
+          "lead_days",
+          "effective_date"
+        ]
+      }
+    },
+    "next_cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "supplier_id",
+    "as_of_utc",
+    "items",
+    "next_cursor"
+  ]
+}

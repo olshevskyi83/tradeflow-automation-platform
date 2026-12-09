@@ -1,0 +1,782 @@
+{
+  "entries": [
+    {
+      "acceptance_criteria": "Permission-aware backend aggregation returns exact totals; UI has no 100+ cap; a test proves equality above 100 records.",
+      "affected_components": [
+        "frontend/src/App.tsx",
+        "backend list APIs"
+      ],
+      "description": "Dashboard counts four paginated list reads capped at 100 and shows 100+. Resolution: The dashboard now calls GET /api/v1/reporting/overview, which aggregates in PostgreSQL with count/sum/avg and window functions. Tests assert 120 orders and 133 order drill-down rows exactly, and the component tests assert the 100+ cap is gone.",
+      "id": "TD-001",
+      "originating_phase": 3,
+      "priority": "high",
+      "resolution_commit": "918f7f2",
+      "risk": "A truncated figure can be read as an exact business total.",
+      "status": "resolved",
+      "target_phase": 8,
+      "title": "Dashboard aggregation accuracy",
+      "verification_evidence": [
+        "reports/phase-03/FRONTEND_FUNCTIONAL_VERIFICATION_REPORT.md",
+        "reports/PHASE_08_REPORT.md",
+        "backend/tests/test_phase8_api.py",
+        "frontend/src/reporting.test.tsx",
+        "evidence/phase-08/api-samples.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Server-side searchable paginated selection verified above 1000 candidates without silent truncation.",
+      "affected_components": [
+        "frontend/src/App.tsx",
+        "/api/v1/suppliers",
+        "/api/v1/products"
+      ],
+      "description": "Entity pickers load a single page of up to 1000 records into static selects. Observed in the Phase 6 regression fix: with 3740 products and 3835 supplier-product mappings in the development database, the 1000-record picker window silently omitted the entity just created, which caused a Phase 3 browser test to block on a non-existent option. The test now selects an available option and verifies persistence, but the underlying truncation remains open. Resolution: entity pickers call server-side lookup endpoints with search and pagination; the shared SearchSelect/LookupField components replaced the capped selects, and a Playwright test selects a product beyond the 1,000-record window.",
+      "id": "TD-002",
+      "originating_phase": 3,
+      "priority": "medium",
+      "resolution_commit": "2ebdc84",
+      "risk": "Large tenants see incomplete, slow pickers.",
+      "status": "resolved",
+      "target_phase": 10,
+      "title": "Entity picker scalability",
+      "verification_evidence": [
+        "reports/phase-03/ADMINISTRATION_INTERFACE_IMPLEMENTATION.md",
+        "frontend/e2e/phase3.spec.ts",
+        "reports/PHASE_06_PROCUREMENT_ERP_REPORT.md",
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_10_REPORT.md",
+        "evidence/phase-10/ocr-comparison.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Focus trapped while open, restored on close, verified by an automated keyboard test.",
+      "affected_components": [
+        "frontend/src/App.tsx"
+      ],
+      "description": "Dialogs lack focus trapping and focus restoration. Resolution: the shared dialog traps focus while open, restores focus to the trigger on close, keeps Escape handling and was verified by a keyboard component test and a Playwright run.",
+      "id": "TD-003",
+      "originating_phase": 3,
+      "priority": "medium",
+      "resolution_commit": "2ebdc84",
+      "risk": "Keyboard and screen-reader users can tab behind the modal.",
+      "status": "resolved",
+      "target_phase": 10,
+      "title": "Dialog accessibility",
+      "verification_evidence": [
+        "docs/specifications/FRONTEND_ACCESSIBILITY.md",
+        "reports/PHASE_10_REPORT.md",
+        "evidence/phase-10/ocr-comparison.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Built assets served by a production server; Compose validation and browser smoke test pass.",
+      "affected_components": [
+        "compose.yaml",
+        "infrastructure/docker/frontend.Dockerfile"
+      ],
+      "description": "Compose serves the frontend with the Vite development server. Resolution: multi-stage images build the frontend and serve immutable assets through nginx with security headers, TLS and validated Compose configuration.",
+      "id": "TD-004",
+      "originating_phase": 3,
+      "priority": "high",
+      "resolution_commit": "974876f",
+      "risk": "Development serving is not a production configuration.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Production frontend serving",
+      "verification_evidence": [
+        "reports/phase-03/FRONTEND_FUNCTIONAL_VERIFICATION_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Coverage of security-sensitive flows measurably increased with meaningful assertions.",
+      "affected_components": [
+        "frontend/src/App.tsx",
+        "frontend/src/documents.tsx",
+        "frontend/src/api.ts"
+      ],
+      "description": "Phase 5 measurement: 54.81% statements, 53.20% branches, 47.39% functions and 64.03% lines across the administration and integration workspaces (integrations.tsx 66.54% statements). Phase 10 raised frontend coverage to 63.81% statements, 62.70% branches, 55.56% functions and 69.57% lines (from 49.31/50.62/38.21/60.09) by covering dialog focus management, server-search pickers, multipage previews, operations and notification workflows. Remaining gaps are recorded for Phase 11.",
+      "id": "TD-005",
+      "originating_phase": 3,
+      "priority": "medium",
+      "resolution_commit": null,
+      "risk": "Security-sensitive and business-critical UI paths are under-tested.",
+      "status": "open",
+      "target_phase": 11,
+      "title": "Frontend verification coverage",
+      "verification_evidence": [
+        "evidence/test-results/phase-03-frontend-coverage.txt",
+        "evidence/test-results/phase-04-frontend-coverage.txt",
+        "evidence/test-results/phase-05-frontend-coverage.txt",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "A pinned dedicated secret scanner runs locally and in CI with a recorded clean or triaged result.",
+      "affected_components": [
+        "evidence collection",
+        "CI",
+        "release process"
+      ],
+      "description": "Gitleaks is unavailable locally; the heuristic scan is a weaker substitute. Resolution: pinned Gitleaks 8.30.1 scans the working tree and all 69 commits with a triaged allowlist; both reports contain zero findings.",
+      "id": "TD-006",
+      "originating_phase": 3,
+      "priority": "high",
+      "resolution_commit": "974876f",
+      "risk": "A committed credential could remain undetected before publication.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Dedicated secret scanning",
+      "verification_evidence": [
+        "evidence/security/phase-03-gitleaks.txt",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Every operational module added after Phase 3 is sampled with no serious or critical findings.",
+      "affected_components": [
+        "frontend/e2e/accessibility.spec.ts"
+      ],
+      "description": "Axe sampling grew from six sampled states in Phase 3 to ten states across two specs in Phase 4 (registry, workspace overview, extracted data, validation). Resolution: axe now samples administration, documents, integrations, procurement, logistics, reporting, operations, notifications, schedules, retention, the searchable picker dialog and the multipage preview with zero violations after fixing a tab-counter contrast defect.",
+      "id": "TD-007",
+      "originating_phase": 3,
+      "priority": "medium",
+      "resolution_commit": "2ebdc84",
+      "risk": "New screens can regress accessibility unnoticed.",
+      "status": "resolved",
+      "target_phase": 10,
+      "title": "Limited accessibility sampling",
+      "verification_evidence": [
+        "evidence/phase-03-axe-results.json",
+        "evidence/phase-04-axe-results.json",
+        "reports/PHASE_10_REPORT.md",
+        "evidence/phase-10/ocr-comparison.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Each dependency closes only with recorded client or remote-environment evidence.",
+      "affected_components": [
+        "delivery obligations"
+      ],
+      "description": "Remote deployment, live client integration, client data authority, process confirmation and contractual acceptance remain unverified.",
+      "id": "TD-008",
+      "originating_phase": 3,
+      "priority": "high",
+      "resolution_commit": null,
+      "risk": "Local synthetic verification must not be represented as client acceptance.",
+      "status": "external_dependency",
+      "target_phase": "external",
+      "title": "External verification dependencies",
+      "verification_evidence": [
+        "reports/PHASE_03_FRONTEND_REPORT.md",
+        "reports/PHASE_04_DOCUMENT_PROCESSING_REPORT.md",
+        "reports/PHASE_07_LOGISTICS_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Additional languages installed, version-captured and benchmarked with recorded accuracy.",
+      "affected_components": [
+        "backend/app/documents/ocr.py",
+        "worker image"
+      ],
+      "description": "The OCR baseline installs and tests English only; Simplified Chinese is not installed or measured. Phase 10 installed Simplified Chinese traineddata in the backend image (eng, osd, chi_sim) and measured OCR on a degraded synthetic Chinese invoice: 0% header and 0% line-item accuracy. Language availability is solved; client Chinese documents are required before accuracy can be judged.",
+      "id": "TD-009",
+      "originating_phase": 4,
+      "priority": "medium",
+      "resolution_commit": null,
+      "risk": "Chinese-language supplier documents will extract poorly.",
+      "status": "open",
+      "target_phase": 12,
+      "title": "OCR language coverage",
+      "verification_evidence": [
+        "evidence/phase-04-ocr-environment.json",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Durable queue semantics preserved when replaced, with restart recovery verified.",
+      "affected_components": [
+        "backend/app/documents/jobs.py",
+        "compose.yaml"
+      ],
+      "description": "Phase 4 uses a PostgreSQL queue with FOR UPDATE SKIP LOCKED instead of Celery and Redis. Resolution: the PostgreSQL queue architecture was retained by decision and extended with a durable scheduler, lock recovery, dead-letter handling and authorized retry; worker restart recovery is verified in tests and live scheduler evidence.",
+      "id": "TD-010",
+      "originating_phase": 4,
+      "priority": "medium",
+      "resolution_commit": "974876f",
+      "risk": "No broker fan-out, metrics or scheduled tasks; polling costs latency and database load.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Database-backed job queue",
+      "verification_evidence": [
+        "evidence/phase-04-processing-recovery.json",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Continuous or virtualized preview keeps interaction responsive, verified with a large-document test.",
+      "affected_components": [
+        "page image endpoint",
+        "review workspace"
+      ],
+      "description": "Preview renders one page image at a time without streaming or virtualized scroll. Resolution: the review workspace provides a page filmstrip, go-to-page input, arrow-key navigation and neighbour prefetch, verified in a component test and against a real three-page scanned document in Playwright.",
+      "id": "TD-011",
+      "originating_phase": 4,
+      "priority": "low",
+      "resolution_commit": "2ebdc84",
+      "risk": "Long documents need repeated page requests.",
+      "status": "resolved",
+      "target_phase": 10,
+      "title": "Document preview pagination",
+      "verification_evidence": [
+        "reports/PHASE_04_DOCUMENT_PROCESSING_REPORT.md",
+        "reports/PHASE_10_REPORT.md",
+        "evidence/phase-10/ocr-comparison.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Compare alternative OCR engines and preprocessing strategies on the same reproducible dataset, including PaddleOCR where compatible; measure on a separate held-out dataset; improve degraded-scan extraction without reducing native-PDF accuracy; preserve mandatory review for uncertain financial data; report actual measurements.",
+      "affected_components": [
+        "backend/app/documents/text.py",
+        "backend/app/documents/preprocess.py",
+        "backend/app/documents/extraction.py",
+        "OCR benchmark dataset"
+      ],
+      "description": "Phase 4 benchmark: 54.71% overall line-item extraction accuracy, 94.64% on native PDFs, 2.38% on deliberately degraded scans, 87.50% overall critical financial-field accuracy. Degraded documents currently require manual review. Phase 10 compared the production Tesseract configuration, enhanced preprocessing and an enhanced+threshold variant on a frozen held-out synthetic set: production preprocessing scored 57.1% header / 50.9% line items (11.7% on degraded scans), enhanced preprocessing 58.7% / 37.0% (10.0%) and enhanced+threshold 38.1% / 36.1% (0%). Native PDFs and clean scans reach 100% line-item accuracy. No engine change was justified; degraded scans remain a release limitation with mandatory human review for uncertain financial extraction.",
+      "id": "TD-012",
+      "originating_phase": 5,
+      "priority": "high",
+      "resolution_commit": null,
+      "risk": "Poor-quality supplier scans need disproportionate reviewer effort and delay downstream trade steps.",
+      "status": "release_limitation",
+      "target_phase": 12,
+      "title": "Degraded-scan OCR extraction accuracy",
+      "verification_evidence": [
+        "evidence/phase-04-benchmark-summary.txt",
+        "evidence/phase-04-benchmark-results.json",
+        "docs/specifications/OCR_BENCHMARK_METHODOLOGY.md",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Configurable retention periods; authorized deletion workflow; file and database consistency on deletion; audit requirements; backup retention considerations; legal-hold compatibility where required; tenant isolation and deletion behaviour verified.",
+      "affected_components": [
+        "document storage backend",
+        "document and generated-document tables",
+        "recovery runbook"
+      ],
+      "description": "Stored document files, page images and generated documents have no complete operational retention and deletion policy; nothing expires and no authorized deletion workflow exists. Resolution: retention policies support organization scoping, lifecycle expiry, dry runs, preservation holds, deployment-level destructive gating, audited deletion and background cleanup.",
+      "id": "TD-013",
+      "originating_phase": 5,
+      "priority": "high",
+      "resolution_commit": "974876f",
+      "risk": "Unbounded storage growth, unmet retention obligations and commercial data kept longer than intended.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Document retention and deletion policy",
+      "verification_evidence": [
+        "docs/architecture/DOCUMENT_PROCESSING_ARCHITECTURE.md",
+        "docs/runbooks/DOCUMENT_PROCESSING_RECOVERY.md",
+        "reports/PHASE_05_SUPPLIER_INTEGRATION_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Credentials referenced from OpenBao or an equivalent managed store with audited access, rotation without redeploy, and no credential material in the database.",
+      "affected_components": [
+        "backend/app/integrations/secrets.py",
+        "backend/app/integrations/registry.py",
+        "connector configuration API"
+      ],
+      "description": "Connector credentials are encrypted with AES-256-GCM using a key supplied through TRADEFLOW_INTEGRATION_SECRET_KEY; OpenBao integration is deferred to Phase 9. Phase 9 implemented key identification (`kid:` fingerprint), controlled re-encryption tooling, credential redaction and least-privilege API access. OpenBao was evaluated and deferred because a second stateful service is not justified for the target hardware; managed secret custody with audited access remains a release limitation pending a client decision. Phase 10 re-verified local secret handling: production configuration validation, key fingerprints, guarded rotation tooling and redaction tests pass. Client-managed secret custody remains outstanding and no additional secrets service was introduced.",
+      "id": "TD-014",
+      "originating_phase": 5,
+      "priority": "high",
+      "resolution_commit": null,
+      "risk": "Compromise of the application container and its environment exposes supplier credentials; rotation requires re-encryption.",
+      "status": "open",
+      "target_phase": 11,
+      "title": "Interim connector credential encryption",
+      "verification_evidence": [
+        "docs/adr/0009-interim-connector-secret-encryption.md",
+        "reports/PHASE_05_SUPPLIER_INTEGRATION_REPORT.md",
+        "reports/PHASE_09_REPORT.md",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "An orchestration service owns scheduling and retries; dead-letter handling and alerting exist; worker restarts preserve execution state under load.",
+      "affected_components": [
+        "backend/app/integrations/queue.py",
+        "backend/app/integrations/scheduler.py",
+        "backend/app/integrations/worker.py"
+      ],
+      "description": "Scheduled synchronizations are produced by a polling worker loop with per-interval idempotency keys; there is no centralized scheduler, dead-letter queue or alerting. Resolution: a PostgreSQL-backed scheduler owns intervals, idempotent slots, bounded retries with backoff, execution timeouts, stale-lock recovery, dead-letter records and notifications.",
+      "id": "TD-015",
+      "originating_phase": 5,
+      "priority": "medium",
+      "resolution_commit": "974876f",
+      "risk": "Long-running or failing connectors can consume worker capacity and failures rely on operator inspection rather than alerting.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Bounded polling scheduler instead of centralized orchestration",
+      "verification_evidence": [
+        "reports/PHASE_05_SUPPLIER_INTEGRATION_REPORT.md",
+        "docs/runbooks/SUPPLIER_INTEGRATION_OPERATIONS.md",
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Routing status, confirmation timeline and ERP synchronisation panels consume the existing Phase 6 endpoints with permission-gated actions and component tests.",
+      "affected_components": [
+        "frontend/src/procurement.tsx",
+        "backend/app/api/procurement.py"
+      ],
+      "description": "The procurement workspace covers overview metrics, the order registry and detail, approvals, discrepancies and exchange rates. Supplier routing status, confirmation timelines and the ERP synchronisation panel are available through the API and are verified by backend integration tests, but are not yet rendered in the browser.",
+      "id": "TD-016",
+      "originating_phase": 6,
+      "priority": "high",
+      "resolution_commit": "recorded in the Phase 6 completion commit",
+      "resolution_notes": "Closed in the Phase 6 completion phase with browser verification: seven Playwright workflows against the running Compose application and axe sampling across nine procurement states with zero violations.",
+      "risk": "Operators cannot complete routing, confirmation review and ERP synchronisation entirely in the browser; those steps currently require API access.",
+      "status": "resolved",
+      "target_phase": 7,
+      "title": "Supplier routing, confirmation and ERP panels are API-only in the workspace",
+      "verification_evidence": [
+        "evidence/phase-06-axe-results.json",
+        "evidence/screenshots/phase-06",
+        "frontend/e2e/accessibility-phase6.spec.ts",
+        "frontend/e2e/phase6.spec.ts",
+        "frontend/src/procurement-workflows.tsx",
+        "frontend/src/procurement.test.tsx",
+        "frontend/src/procurement.tsx",
+        "reports/PHASE_06_PROCUREMENT_ERP_REPORT.md",
+        "reports/module-03/phase-06/PROCUREMENT_FUNCTIONAL_AND_PERFORMANCE_VERIFICATION.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Playwright covers order creation, approval, routing, discrepancy resolution and reconciliation; axe sampling records zero critical violations at the four target viewports.",
+      "affected_components": [
+        "frontend/e2e",
+        "frontend/src/procurement.tsx"
+      ],
+      "description": "Phase 6 verification comprises backend unit tests, PostgreSQL and real-HTTP integration tests and frontend component tests. No new Playwright journeys and no axe sampling were added for the procurement workspace.",
+      "id": "TD-017",
+      "originating_phase": 6,
+      "priority": "high",
+      "resolution_commit": "recorded in the Phase 6 completion commit",
+      "resolution_notes": "Closed in the Phase 6 completion phase with browser verification: seven Playwright workflows against the running Compose application and axe sampling across nine procurement states with zero violations.",
+      "risk": "Browser-level regressions and accessibility defects specific to the procurement workspace would not be detected automatically.",
+      "status": "resolved",
+      "target_phase": 7,
+      "title": "Phase 6 browser end-to-end and accessibility sampling not executed",
+      "verification_evidence": [
+        "evidence/phase-06-axe-results.json",
+        "evidence/screenshots/phase-06",
+        "frontend/e2e/accessibility-phase6.spec.ts",
+        "frontend/e2e/phase6.spec.ts",
+        "frontend/src/procurement-workflows.tsx",
+        "frontend/src/procurement.test.tsx",
+        "frontend/src/procurement.tsx",
+        "reports/PHASE_06_PROCUREMENT_ERP_REPORT.md",
+        "reports/module-03/phase-06/PROCUREMENT_FUNCTIONAL_AND_PERFORMANCE_VERIFICATION.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Discrepancy and escalation events are delivered through the Phase 9 notification architecture with delivery evidence and retry semantics.",
+      "affected_components": [
+        "backend/app/procurement/discrepancies.py",
+        "backend/app/procurement/confirmations.py"
+      ],
+      "description": "Blocking procurement discrepancies create durable records and support escalation actions, but no outbound notification channel exists, so SUP-006 remains partially implemented. Resolution: procurement, logistics, ERP, reporting and background-job exceptions raise persistent notifications with deduplication, escalation, verified SMTP delivery and delivery history.",
+      "id": "TD-018",
+      "originating_phase": 6,
+      "priority": "high",
+      "resolution_commit": "974876f",
+      "risk": "Reviewers learn about discrepancies only inside the application; time-critical supplier discrepancies may wait unnoticed.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Procurement notification and escalation delivery deferred to Phase 9",
+      "verification_evidence": [
+        "reports/PHASE_06_PROCUREMENT_ERP_REPORT.md",
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Client-approved thresholds, ERP field ownership and FX tolerances are captured as configuration with traceable sign-off.",
+      "affected_components": [
+        "backend/app/core/config.py",
+        "backend/app/procurement/orders.py",
+        "backend/app/procurement/erp.py"
+      ],
+      "description": "Approval thresholds, separation-of-duties configuration, ERP field ownership rules and the 0.50% reconciliation tolerance are configurable reference defaults; they are not confirmed client policies.",
+      "id": "TD-019",
+      "originating_phase": 6,
+      "priority": "medium",
+      "resolution_commit": null,
+      "risk": "Production behaviour will change once real approval thresholds, ERP mappings and FX tolerances are agreed with the client.",
+      "status": "open",
+      "target_phase": 7,
+      "title": "Procurement policies, ERP mapping and FX tolerance are synthetic reference values",
+      "verification_evidence": [
+        "reports/PHASE_06_PROCUREMENT_ERP_REPORT.md",
+        "reports/PHASE_07_LOGISTICS_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "The integrations API and workspace support the carrier_rest connector with the same validation, credential handling, connectivity testing and audit as supplier connectors.",
+      "affected_components": [
+        "backend/app/api/integrations.py",
+        "backend/app/models/entities.py",
+        "backend/app/logistics/carrier.py"
+      ],
+      "description": "Logistics carrier connections use connector_type carrier_rest, but the Phase 5 integration form only accepts supplier_rest, supplier_sftp and manual_upload. Phase 7 provisions the carrier connection through scripts/prepare_phase7_e2e_state.py. Resolution: the integrations API accepts the carrier_rest connector with the same validation, credential encryption, connectivity testing and audit as supplier connectors.",
+      "id": "TD-020",
+      "originating_phase": 7,
+      "priority": "medium",
+      "resolution_commit": "974876f",
+      "risk": "Operators cannot create or edit a carrier connection through the integrations workspace, so carrier configuration depends on a scripted procedure.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Carrier connections are provisioned outside the validated integration form",
+      "verification_evidence": [
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Browser evidence is written to per-run immutable directories, historical manifests stay valid, and a verification script detects unexpected changes to sealed artefacts.",
+      "affected_components": [
+        "frontend/playwright.config.ts",
+        "frontend/e2e",
+        "evidence/screenshots"
+      ],
+      "description": "The shared Playwright configuration writes historical phase 3-6 screenshots and axe JSON into existing evidence paths, so a full regression run regenerates those files. Phase 7 redirects its JSON reporter output and stores new evidence under phase-07 paths, and discloses the regenerated artefacts. Resolution: Browser evidence paths are resolved through frontend/e2e/evidence.ts, which writes beneath PLAYWRIGHT_EVIDENCE_RUN_DIR when set and creates directories on demand; the JSON reporter and axe output follow the same run directory. The Phase 8 regression run left every Phase 3-7 screenshot and axe file byte-identical.",
+      "id": "TD-021",
+      "originating_phase": 7,
+      "priority": "medium",
+      "resolution_commit": "918f7f2",
+      "risk": "Historical evidence can drift from its sealed manifest without an explicit decision, which weakens auditability of earlier phase claims.",
+      "status": "resolved",
+      "target_phase": 13,
+      "title": "Full Playwright regression rewrites earlier phase browser evidence",
+      "verification_evidence": [
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_06_REGRESSION_ADDENDUM.md",
+        "reports/PHASE_08_REPORT.md",
+        "frontend/e2e/evidence.ts",
+        "frontend/playwright.config.ts",
+        "evidence/phase-08/playwright-regression.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Automated test identities are provisioned with scoped, short-lived credentials for the isolated test environment only, with no shared password across organizations.",
+      "affected_components": [
+        "scripts/align_e2e_credentials.py",
+        "frontend/e2e",
+        "scripts/seed_phase5_integration.py"
+      ],
+      "description": "scripts/align_e2e_credentials.py rewrites every seeded synthetic-organization account to the operator's TRADEFLOW_E2E_PASSWORD for a local run. No managed test identity or short-lived credential exists, and the aligned state is shared across SYNTHETIC-01 and SYNTHETIC-02. Phase 9 added environment, enabling-flag and `_test` database guards to credential alignment and refuses production-oriented database names; scoped, short-lived per-organization test identities remain pending. Phase 10 added release tests proving the alignment tool refuses non-test databases and missing enabling flags. Scoped, short-lived per-organization test identities remain pending for Phase 11.",
+      "id": "TD-022",
+      "originating_phase": 7,
+      "priority": "low",
+      "resolution_commit": null,
+      "risk": "Browser verification depends on an undocumented local password and silently invalidates previously aligned sessions; the approach must not be reused outside local test environments.",
+      "status": "open",
+      "target_phase": 11,
+      "title": "Synthetic end-to-end credentials rely on an operator-supplied password",
+      "verification_evidence": [
+        "reports/PHASE_07_LOGISTICS_REPORT.md",
+        "reports/PHASE_09_REPORT.md",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "A durable scheduler (Celery beat or equivalent) invokes run_due on a defined cadence with idempotent execution keys, observability and evidence of unattended runs.",
+      "affected_components": [
+        "backend/app/reporting/reports.py",
+        "backend/app/api/reporting.py"
+      ],
+      "description": "Report definitions support schedules and run_due() generates due reports atomically, but the only triggers are the authenticated API endpoint and the local verification script. No Celery beat process calls it periodically. Resolution: the operations worker invokes report run_due on a durable hourly schedule with idempotent slots; unattended execution is proven locally and in the production stack.",
+      "id": "TD-023",
+      "originating_phase": 8,
+      "priority": "medium",
+      "resolution_commit": "974876f",
+      "risk": "Scheduled reports only run when an operator or future scheduler invokes the endpoint.",
+      "status": "resolved",
+      "target_phase": 9,
+      "title": "Scheduled report generation has no durable periodic scheduler",
+      "verification_evidence": [
+        "reports/PHASE_08_REPORT.md",
+        "reports/PHASE_09_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "The web tier runs as a non-root UID with writable runtime directories and the production stack still passes health, header and static asset verification.",
+      "affected_components": [
+        "infrastructure/docker/frontend.prod.Dockerfile",
+        "compose.prod.yaml",
+        "infrastructure/nginx"
+      ],
+      "description": "The production web tier runs the nginx master process as root so it can bind ports 8080/8443 inside the container. All capabilities except CHOWN/SETGID/SETUID/NET_BIND_SERVICE are dropped, the root filesystem is read-only, runtime directories use tmpfs and no-new-privileges is set. Backend and workers run as UID 10001. Phase 10 re-verified the production stack locally: application containers run as UID 10001 with all capabilities dropped, only the web tier publishes loopback ports, and the nginx master still runs as root inside its container with a read-only filesystem.",
+      "id": "TD-024",
+      "originating_phase": 9,
+      "priority": "low",
+      "resolution_commit": null,
+      "risk": "A compromise of the web tier executes nginx worker processes as root inside the container, although dropped capabilities and the read-only filesystem limit impact.",
+      "status": "open",
+      "target_phase": 11,
+      "title": "nginx master process runs as root in the production frontend image",
+      "verification_evidence": [
+        "evidence/phase-09/production-stack-verification.json",
+        "reports/PHASE_10_REPORT.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "Client relay credentials, approved recipient lists and escalation policy are configured and a verified delivery to an approved client recipient is recorded.",
+      "affected_components": [
+        "backend/app/notifications/delivery.py",
+        "backend/app/notifications/smtp.py",
+        "compose.prod.yaml"
+      ],
+      "description": "Notification delivery is verified against a local SMTP sink with synthetic recipients. Allowlisting blocks every address outside the synthetic domains and external delivery stays disabled until the client supplies relay credentials and approves notification recipients and escalation policy.",
+      "id": "TD-025",
+      "originating_phase": 9,
+      "priority": "medium",
+      "resolution_commit": null,
+      "risk": "Operational escalations reach only in-application operators until the client mail relay and recipient policy are configured.",
+      "status": "external_dependency",
+      "target_phase": 13,
+      "title": "Client SMTP policy and external notification delivery are not approved",
+      "verification_evidence": [
+        "evidence/phase-09/scheduler-verification.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "The affected local credentials are rotated, the historical commit is either purged with explicit authorisation or the repository is never published in its current form, evidence capture redacts secrets by default, and the Phase 9 manifest discrepancy is resolved and recorded.",
+      "affected_components": [
+        "evidence/phase-09/dev-compose-config.yaml",
+        "evidence/phase-09/prod-compose-config.yaml",
+        "scripts/redact_compose_evidence.py",
+        ".gitleaks.toml"
+      ],
+      "description": "The Phase 9 evidence files evidence/phase-09/dev-compose-config.yaml and evidence/phase-09/prod-compose-config.yaml were rendered with `docker compose config`, which resolves environment variables, so they recorded the local development database passwords and the integration encryption key. The Phase 10 Gitleaks scan detected them. Both files were redacted in the working tree, the capture helper now redacts secret values before writing evidence, and the sealed Phase 9 manifest consequently reports two mismatched artefacts. The values remain in local commit 4f0cc7d; the repository has never been pushed, and the identified credentials must be rotated before any publication or deployment, together with the client-managed secret custody work. Phase 11 update: the reference deployment uses fresh independent server-generated secrets and no development secret file, Git history or historical evidence was transferred, but the exposed development credentials remain unrotated because rotating the development integration key would destroy access to already-encrypted connector credentials; TD-026 stays open with target Phase 12. Resolved in Phase 12: the development integration key was rotated with scripts/rotate_integration_secrets.py and all stored connector credentials re-encrypted (rotated 3, failed 0), and the development PostgreSQL passwords were rotated via ALTER ROLE with .env updated and data preservation verified. Git history is intentionally unchanged; removing the historical values before any GitHub publication remains Phase 16 work.",
+      "id": "TD-026",
+      "originating_phase": 10,
+      "priority": "high",
+      "resolution_commit": "PHASE12",
+      "risk": "Local development database passwords and the integration key are recorded in repository history, so anyone with repository access could read them; local synthetic data only is exposed, but the same key pattern would protect real connector credentials.",
+      "status": "resolved",
+      "target_phase": 12,
+      "title": "Rendered Compose evidence contained local development secrets",
+      "verification_evidence": [
+        "evidence/phase-10/gitleaks-worktree.json",
+        "evidence/phase-10/gitleaks-history.json",
+        "reports/PHASE_10_REPORT.md",
+        "reports/PHASE_11_REPORT.md",
+        "evidence/phase-11/compose-rendered-redacted.yaml",
+        "reports/PHASE_12_REPORT.md",
+        "evidence/phase-12/volume-protection.txt",
+        "evidence/phase-12/td026-key-rotation.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "The reference volumes are protected from host-wide pruning (volume labels plus a scoped cleanup, an explicit keep list in the cleanup script, or a documented and verified stop/cleanup exclusion procedure) and a rehearsal proves the volumes survive one cleanup cycle with the stack stopped.",
+      "affected_components": [
+        "/home/deployuser/scripts/maintenance/docker-cleanup.sh",
+        "tradeflow-reference_postgres_data",
+        "tradeflow-reference_document_data",
+        "tradeflow-reference_integration_data",
+        "tradeflow-reference_backup_data",
+        "deploy/reference/README.md"
+      ],
+      "description": "The the reference deployment host runs docker-cleanup.sh from the deployuser crontab every Sunday at 12:00 and executes docker container prune -f, docker image prune -f, docker builder prune -f and docker volume prune -f. docker volume prune removes every volume not referenced by a container, so the tradeflow-reference named volumes (PostgreSQL data, documents, integrations, backups) would be deleted if the stack were stopped over that window; while the stack runs all four volumes are attached and not pruned. Resolved in Phase 12: Docker 29.9.3 removes only anonymous volumes unless --all is used, and all four TradeFlow volumes are named Compose volumes attached to running containers; the read-only deploy/reference/verify_volume_protection.sh proves this with 14 checks. No server configuration changed and no prune command was executed.",
+      "id": "TD-027",
+      "originating_phase": 11,
+      "priority": "high",
+      "resolution_commit": "PHASE12",
+      "risk": "Unrecoverable loss of the reference database and document storage if the project is deliberately stopped and the machine reaches the Sunday cleanup window, a realistic sequence at the end of Phase 12 or during a rollback.",
+      "status": "resolved",
+      "target_phase": 12,
+      "title": "Reference-environment Docker cleanup can prune the reference stack volumes",
+      "verification_evidence": [
+        "reports/PHASE_11_REPORT.md",
+        "evidence/phase-11/compose-status.txt",
+        "reports/PHASE_12_REPORT.md",
+        "evidence/phase-12/volume-protection.txt",
+        "evidence/phase-12/td026-key-rotation.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "Ingestion either restricts the provider request to the requested currencies or ensures the EUR reference currency exists, and the failure mode returns a stable, documented error code; a regression test covers ingestion on an organization without EUR.",
+      "affected_components": [
+        "backend/app/procurement/fx.py",
+        "backend/app/models/procurement.py",
+        "scripts/demo_reference_dataset.py"
+      ],
+      "description": "GET-triggered ingestion through POST /api/v1/procurement/exchange-rates/ingest with the reference provider fails with resource_conflict when the organization has no EUR currency row: the provider publishes EUR legs and exchange_rate has a foreign key to currency on both base_code and quote_code, so the insert is rejected. A reference organization provisioned without EUR cannot ingest USD/HKD/CNY rates unless the caller passes an explicit currency list. Found while preparing the Phase 11 reference demo dataset. Resolved: store_rates filters provider legs to the currencies provisioned in the catalog and records skipped_unknown_currencies in the import metadata, so ingestion no longer fails with a foreign-key conflict when a currency such as EUR is absent; regression test test_fx_ingestion_skips_currencies_that_are_not_provisioned.",
+      "id": "TD-028",
+      "originating_phase": 11,
+      "priority": "medium",
+      "resolution_commit": "0442b60",
+      "risk": "An operator who provisions a fresh reference organization and relies on the documented FX ingestion flow receives an opaque resource_conflict instead of a stored rate set, which blocks purchase-order approval for non-USD orders.",
+      "status": "resolved",
+      "target_phase": 12,
+      "title": "Reference FX ingestion requires the EUR currency row",
+      "verification_evidence": [
+        "reports/DEMO_DATA_MANUAL_TESTING_GUIDE.md",
+        "backend/tests/test_hotfix_operations.py"
+      ]
+    },
+    {
+      "acceptance_criteria": "The scheduled job selects the same connector states that the schema and the connector API consider enabled, and a test proves that a scheduled run synchronizes an enabled connector and reports a non-zero count.",
+      "affected_components": [
+        "backend/app/operations/tasks.py",
+        "backend/app/models/entities.py"
+      ],
+      "description": "backend/app/operations/tasks.py filters supplier connectors with IntegrationConnection.status == 'active', but the integration_connection CHECK constraint only permits 'enabled' and 'disabled'. The scheduled supplier_sync job therefore finds no connectors and always reports zero synchronizations, while manual and API-triggered synchronizations work. Found while seeding the reference demo dataset. Resolved: operations/tasks.py selects ENABLED_CONNECTOR_STATUS (enabled) for supplier synchronization, shipment tracking and ERP jobs, matching the schema constraint; regression test test_scheduled_supplier_sync_selects_enabled_connectors.",
+      "id": "TD-029",
+      "originating_phase": 11,
+      "priority": "high",
+      "resolution_commit": "0442b60",
+      "risk": "Automatic supplier catalogue synchronization silently does nothing, so catalogue data never refreshes unless an operator triggers it manually; the gap is invisible because the job reports success with zero connectors.",
+      "status": "resolved",
+      "target_phase": 12,
+      "title": "Scheduled supplier synchronization never matches a connector",
+      "verification_evidence": [
+        "reports/DEMO_DATA_MANUAL_TESTING_GUIDE.md",
+        "backend/tests/test_hotfix_operations.py"
+      ]
+    },
+    {
+      "acceptance_criteria": "The attempt, ambiguity status and audit event survive the timeout error response, lookup resolution either acknowledges the order or proves it was not received, and resubmission cannot create a duplicate supplier order.",
+      "affected_components": [
+        "backend/app/procurement/routing.py",
+        "backend/app/api/procurement.py",
+        "simulators/supplier_api/app.py"
+      ],
+      "description": "routing.submit_order() marked a timed-out POST ambiguous and flushed the row and audit event, but the route endpoint rolled the transaction back, so the attempt, its status and its audit event disappeared and /route/resolve could not look the order up after a real timeout although the supplier may already have accepted it (independent Phase 15 audit, finding A1). Resolved: submit_order raises RouteAttemptError, the route endpoint commits the attempt, ambiguity status and audit event before returning the error, an unresolved attempt is refused with 409 routing_ambiguous, and the simulator adds po_accepted_timeout with regression tests for real timeout recovery, lost responses, duplicate prevention and idempotent repeats.",
+      "id": "TD-030",
+      "originating_phase": 15,
+      "priority": "high",
+      "resolution_commit": "0fbc32b",
+      "risk": "An accepted supplier order can be resent because TradeFlow has no record of the ambiguous attempt, creating duplicate purchase orders or hiding that an order was already accepted.",
+      "status": "resolved",
+      "target_phase": 15,
+      "title": "Supplier timeout erased the durable ambiguity record",
+      "verification_evidence": [
+        "reports/AUDIT_REMEDIATION.md",
+        "evidence/audit-remediation/verification.json",
+        "backend/tests/test_phase6_integration.py"
+      ]
+    },
+    {
+      "acceptance_criteria": "Both legs satisfy the applicable freshness requirement, the newer leg cannot conceal an older stale leg, provenance records both leg dates and sources, and the arithmetic keeps Decimal precision.",
+      "affected_components": [
+        "backend/app/procurement/fx.py",
+        "backend/app/procurement/reconciliation.py"
+      ],
+      "description": "fx.rate_for() multiplied two independently dated legs but used the newest leg as the effective date, so a current EUR/quote leg made an older base/EUR leg appear fresh and the stale flag and frozen reconciliation snapshot understated the rate age (independent Phase 15 audit, finding A2). Resolved: cross-rate effective_date, age_days and stale derive from the oldest contributing leg, both legs are recorded in the snapshot, and Decimal/RATE_SCALE precision and historical snapshots are unchanged; tests cover fresh/fresh, fresh/stale, stale/fresh, missing-leg and reconciliation cases.",
+      "id": "TD-031",
+      "originating_phase": 15,
+      "priority": "high",
+      "resolution_commit": "0fbc32b",
+      "risk": "Stale exchange rates are accepted for cross-currency procurement and reconciliation without a stale-rate discrepancy, understating FX exposure.",
+      "status": "resolved",
+      "target_phase": 15,
+      "title": "Cross-currency rate freshness used the newer leg",
+      "verification_evidence": [
+        "reports/AUDIT_REMEDIATION.md",
+        "evidence/audit-remediation/verification.json",
+        "backend/tests/test_phase6_integration.py"
+      ]
+    },
+    {
+      "acceptance_criteria": "A backup represents one recoverable state, concurrent document creation, modification or deletion cannot silently corrupt it, and a disposable restore proves database document references and checksums against restored storage.",
+      "affected_components": [
+        "scripts/backup_stack.py",
+        "scripts/restore_stack.py",
+        "deploy/reference/run-backup.sh"
+      ],
+      "description": "The backup ran pg_dump, archived storage and hashed live files in three separate operations while the API and workers kept writing, so documents created, replaced or deleted between the steps could leave the dump, the archive and the per-file manifest describing different points in time, and the restore check never compared restored document rows against their objects (independent Phase 15 audit, finding A3). Resolved: every running application writer is stopped for the whole dump/archive/checksum window and restarted on exit, the archive is captured by a one-off container on the same volumes, manifest digests are computed from the archive itself, the referenced document rows are recorded in the manifest, and the disposable restore drill verifies every restored document row against its restored object checksum and requires the dump and manifest document sets to agree.",
+      "id": "TD-032",
+      "originating_phase": 15,
+      "priority": "medium",
+      "resolution_commit": "0fbc32b",
+      "risk": "A restore from such a backup can lose or orphan documents while reporting a successful checksum verification, which breaks operational handover guarantees.",
+      "status": "resolved",
+      "target_phase": 15,
+      "title": "Backup captured a non-atomic database and storage state",
+      "verification_evidence": [
+        "reports/AUDIT_REMEDIATION.md",
+        "evidence/audit-remediation/verification.json",
+        "scripts/backup_stack.py",
+        "scripts/restore_stack.py",
+        "deploy/reference/README.md"
+      ]
+    },
+    {
+      "acceptance_criteria": "The routing intent is committed before the supplier request is dispatched, and submissions or retries of the same order revision are serialized by a row lock or an equivalent idempotency guard, with tests covering a crash between dispatch and commit and two concurrent retries of a failed attempt.",
+      "affected_components": [
+        "backend/app/procurement/routing.py",
+        "backend/app/api/procurement.py"
+      ],
+      "description": "Re-verification of audit finding A1 at 48cd32e. The A1 fix commits the attempt, its ambiguous status and its audit event when the request fails, which closes the audited rollback path. Two narrower windows remained: a hard process crash between dispatching the POST and committing left no routing row and no audit event, and a resubmission of an existing failed attempt incremented attempts without a lock, so two concurrent retries could both reach the supplier. Resolved in Phase 16: claim_attempt() locks the attempt row, inserts through a savepoint guarded by the unique (organization_id, idempotency_key) constraint, marks it pending with the attempt number and dispatch time plus a procurement.routing.dispatching audit event, and submit_order() commits that claim before the supplier POST. A retry of a pending claim is refused with 409 routing_in_progress inside the connector timeout plus a 30 s grace; a stale claim is refused with 409 routing_ambiguous until /route/resolve (which also locks the row) looks the order up. Delivery is at-least-once with lookup-before-resubmit; exactly-once is not claimed because the supplier contract has no verified idempotency guarantee for repeated POSTs. Follow-up ba81c54 classifies transport failures and HTTP 5xx, including lost-response 504, as ambiguous until lookup.",
+      "id": "TD-033",
+      "originating_phase": 15,
+      "priority": "medium",
+      "resolution_commit": "eb92b3a, ba81c54",
+      "risk": "Without the durable claim and retry lock a supplier order accepted during a crash or a concurrent retry could be duplicated or lost from TradeFlow routing history. The remaining exposure is a supplier-side acceptance whose lookup evidence disappears entirely, which needs supplier cooperation to resolve.",
+      "status": "resolved",
+      "target_phase": 16,
+      "title": "Supplier routing attempt is not durable before the POST or protected on retry",
+      "verification_evidence": [
+        "backend/tests/test_phase16_routing_reliability.py",
+        "backend/tests/test_phase6_integration.py",
+        "reports/AUDIT_REMEDIATION.md",
+        "evidence/audit-remediation/verification.json"
+      ]
+    },
+    {
+      "acceptance_criteria": "A backup interrupted by an uncatchable signal still restores service automatically (supervision or a pre-restart marker with a startup check), and the restore report exposes consistency and document completeness as separate verdicts so a missing document can never read as a clean restore, including in unquiesced mode.",
+      "affected_components": [
+        "scripts/backup_stack.py",
+        "scripts/restore_stack.py",
+        "deploy/reference/run-backup.sh"
+      ],
+      "description": "Re-verification of audit finding A3 at 48cd32e. The consistency boundary was sound while the backup process lived, but a SIGKILL, OOM kill or host restart skipped the restart and left the API and workers stopped; the restore drill reported ok=true with pre-existing document defects; unquiesced backups tolerated an indistinguishable deleted document; retention assumed a fixed app/backups directory and a filename prefix; and page images were not compared with their rows. Resolved in Phase 16: a fsynced window journal records the intended writer state before the first stop and every stop; each stopped writer is marked restart=always so Docker restores it after a host restart; recover_interrupted_backup() (at every backup start and via --recover) restarts only journalled writer services, reverts the policies and leaves unrelated or already stopped containers alone; a failed stop restarts what it stopped; retention selects complete manifest-bearing sets by taken_at under the destination root; restore verification separates backup consistency, restore integrity and document completeness and only reports ok/recovery_complete when all three pass, with pre-existing source defects reported separately and still blocking a complete-recovery claim. Page-image verification remains open as TD-035. Follow-up ba81c54 recovers writers from the durable before-state even if SIGKILL lands between stop and the next journal write, persists original restart policies before changing them, and fails closed if policy inspection fails.",
+      "id": "TD-034",
+      "originating_phase": 15,
+      "priority": "medium",
+      "resolution_commit": "eb92b3a, c935482, ba81c54",
+      "risk": "A killed backup could leave the reference environment API and workers down until an operator intervened, and a restore ok flag could be read as a complete recovery while referenced document objects were missing or invalid.",
+      "status": "resolved",
+      "target_phase": 16,
+      "title": "Backup quiesce restart is not guaranteed and the restore ok flag mixes consistency with completeness",
+      "verification_evidence": [
+        "backend/tests/test_phase16_backup_recovery.py",
+        "scripts/backup_stack.py",
+        "scripts/restore_stack.py",
+        "deploy/reference/README.md",
+        "reports/AUDIT_REMEDIATION.md",
+        "evidence/audit-remediation/verification.json"
+      ]
+    }
+  ],
+  "phase_of_last_review": 16,
+  "priorities": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "schema_version": 1,
+  "statuses": [
+    "open",
+    "in_progress",
+    "resolved",
+    "external_dependency",
+    "release_limitation"
+  ]
+}

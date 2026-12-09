@@ -1,0 +1,18 @@
+stateDiagram-v2
+  state "Pending" as S0
+  state "Running" as S1
+  state "Retry Scheduled" as S2
+  state "Succeeded" as S3
+  state "Failed" as S4
+  state "Dead Letter" as S5
+  state "Cancelled" as S6
+  [*] --> S0
+  S0 --> S1: Worker lease acquired
+  S1 --> S3: Work committed
+  S1 --> S2: Transient failure
+  S2 --> S1: Retry lease acquired
+  S1 --> S4: Permanent failure
+  S2 --> S5: Budget exhausted
+  S4 --> S5: Operator triage
+  S5 --> S0: Authorized replay
+  S0 --> S6: Cancel queued work

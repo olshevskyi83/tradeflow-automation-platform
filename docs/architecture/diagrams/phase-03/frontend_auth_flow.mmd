@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant U as User
+  participant W as Browser
+  participant V as Proxy
+  participant A as API
+  participant D as Database
+  W->>V: GET /auth/me
+  V->>A: Forward request
+  A->>D: Validate session
+  A-->>W: User and permissions or 401
+  U->>W: Enter sign-in credentials
+  W->>A: POST /auth/login
+  A->>D: Verify and create session
+  A-->>W: Session and CSRF cookies
+  W->>A: Write with CSRF header
+  A->>D: Validate access and write
+  A-->>W: Result or error with ID

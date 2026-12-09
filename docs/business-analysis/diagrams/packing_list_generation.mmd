@@ -1,0 +1,17 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["Approved PO lines"]
+  class n0 gate;
+  n1["Package and weight data"]
+  class n1 task;
+  n0 --> n1
+  n2["Reconcile counts and units"]
+  class n2 task;
+  n1 --> n2
+  n3["Render packing list PDF"]
+  class n3 task;
+  n2 --> n3
+  n4["Human approval"]
+  class n4 gate;
+  n3 --> n4

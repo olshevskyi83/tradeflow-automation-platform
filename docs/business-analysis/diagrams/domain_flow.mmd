@@ -1,0 +1,8 @@
+flowchart TB
+  Inquiry[Inquiry and product need] --> Quote[Supplier quotation and lines]
+  Quote --> PO[Purchase request and order]
+  PO --> Docs[Trade document and review]
+  PO --> Ship[Shipment and carrier events]
+  Docs --> Recon[FX and reconciliation]
+  Ship --> Recon
+  Recon --> Audit[Reports and audit]

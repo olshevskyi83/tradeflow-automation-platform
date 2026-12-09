@@ -1,0 +1,7 @@
+# Persistent audit events
+
+The `audit_event` table records UUID, `TIMESTAMPTZ`, organization, optional actor, actor type, action, entity type/ID, success/failure, correlation ID, and a small sanitized JSONB metadata object. Login success/failure, logout, password changes and resets, user/role changes, supplier/product/catalog changes, and currency/rate changes write events. Business mutations and their events commit in the same SQL transaction. A duplicate-key failure rolls back both; the test suite checks this. Known-user login failures commit an audit event with the failed-attempt count update. Unknown-user attempts against a known organization create an actorless event.
+
+No ordinary API updates or deletes audit rows. `GET /api/v1/audit-events` is organization-scoped, permission-gated, paginated, and filterable. The event metadata contains codes, role names, and boolean state only; it must never contain passwords, cookie tokens, private keys, document payloads, or raw connector credentials. The caller-supplied correlation header is length and ASCII constrained; otherwise a UUID is generated. JSON process logs are separate from persistent business events.
+
+This is append-only **at the application API**, not cryptographically tamper evident. A database owner can alter records, and audit retention/export policy is pending client confirmation. Future immutable archive or external ledger design requires a separate threat model and migration.

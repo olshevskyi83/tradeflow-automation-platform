@@ -1,0 +1,67 @@
+# Synthetic reference simulators for the reference deployment.
+#
+# Everything here is explicitly synthetic and private: the simulators join the existing `internal`
+# Docker network only, publish no host ports, and are started with the `simulators` profile so they
+# are never part of a normal deploy. Tokens are generated on the server and injected from `.env`.
+#
+# Usage:
+#   COMPOSE_FILE=compose.prod.yaml:compose.prod.tls.yaml:deploy/reference/compose.deploy.yaml:\
+#   deploy/reference/compose.simulators.yaml docker compose --profile simulators up -d
+
+x-simulator-hosts: &simulator-hosts
+  TRADEFLOW_INTEGRATION_ALLOWED_HOSTS: '["supplier-api-sim", "erp-sim", "carrier-api-sim"]'
+
+x-simulator-defaults: &simulator-defaults
+  build:
+    context: .
+    dockerfile: infrastructure/docker/simulator.Dockerfile
+  profiles: ["simulators"]
+  networks: [internal]
+  restart: "no"
+  read_only: true
+  tmpfs:
+    - /tmp:size=32m
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  labels:
+    com.tradeflow.environment: reference-simulator
+    com.tradeflow.synthetic: "true"
+  deploy:
+    resources:
+      limits:
+        cpus: "0.25"
+        memory: 256m
+
+services:
+  # Application services need the simulator hostnames on the integration allow-list.
+  backend:
+    environment: *simulator-hosts
+  migrate:
+    environment: *simulator-hosts
+  document-worker:
+    environment: *simulator-hosts
+  integration-worker:
+    environment: *simulator-hosts
+  operations-worker:
+    environment: *simulator-hosts
+
+  supplier-api-sim:
+    <<: *simulator-defaults
+    command: ["uvicorn", "simulators.supplier_api.app:app", "--host", "0.0.0.0", "--port", "4021"]
+    environment:
+      SIM_SUPPLIER_TOKEN: ${TRADEFLOW_SIM_SUPPLIER_TOKEN:?set TRADEFLOW_SIM_SUPPLIER_TOKEN}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:?set TRADEFLOW_SIM_CONTROL_TOKEN}
+
+  erp-sim:
+    <<: *simulator-defaults
+    command: ["uvicorn", "simulators.erp_api.app:app", "--host", "0.0.0.0", "--port", "4023"]
+    environment:
+      SIM_ERP_TOKEN: ${TRADEFLOW_SIM_ERP_TOKEN:?set TRADEFLOW_SIM_ERP_TOKEN}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:?set TRADEFLOW_SIM_CONTROL_TOKEN}
+
+  carrier-api-sim:
+    <<: *simulator-defaults
+    command: ["uvicorn", "simulators.carrier_api.app:app", "--host", "0.0.0.0", "--port", "4024"]
+    environment:
+      SIM_CARRIER_TOKEN: ${TRADEFLOW_SIM_CARRIER_TOKEN:?set TRADEFLOW_SIM_CARRIER_TOKEN}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:?set TRADEFLOW_SIM_CONTROL_TOKEN}

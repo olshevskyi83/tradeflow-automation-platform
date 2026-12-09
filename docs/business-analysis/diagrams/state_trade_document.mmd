@@ -1,0 +1,22 @@
+stateDiagram-v2
+  state "Uploaded" as S0
+  state "Queued" as S1
+  state "Processing" as S2
+  state "Extracted" as S3
+  state "Validation Failed" as S4
+  state "Review Required" as S5
+  state "Approved" as S6
+  state "Rejected" as S7
+  state "Archived" as S8
+  [*] --> S0
+  S0 --> S1: Accept upload
+  S1 --> S2: Worker lease acquired
+  S2 --> S3: Extraction complete
+  S2 --> S4: Extraction/parse failed
+  S3 --> S4: Rules fail
+  S3 --> S5: Rules pass with uncertainty
+  S4 --> S5: Corrected source/fields
+  S5 --> S6: Approve values
+  S5 --> S7: Reject source
+  S6 --> S8: Archive approved version
+  S7 --> S8: Archive rejected source

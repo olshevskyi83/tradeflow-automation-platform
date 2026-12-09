@@ -1,0 +1,368 @@
+{
+  "dataset": "TradeFlow synthetic Phase 10 OCR held-out set",
+  "synthetic": true,
+  "seed": 20261130,
+  "notes": "Held-out documents generated once for the Phase 10 comparison and never used for tuning. Layouts follow the generic parser profile; degraded variants combine rotation, resolution loss, noise, blur and reduced contrast.",
+  "documents": [
+    {
+      "filename": "native-01.pdf",
+      "kind": "native",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "TF10-0001",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "native-02.pdf",
+      "kind": "native",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "TF10-0002",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "clean-01.png",
+      "kind": "clean",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0003",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "clean-02.png",
+      "kind": "clean",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0004",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "degraded-01.png",
+      "kind": "degraded",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0005",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "degraded-02.png",
+      "kind": "degraded",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0006",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "degraded-03.png",
+      "kind": "degraded",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0007",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "degraded-04.png",
+      "kind": "degraded",
+      "language": "en",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-0008",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "degraded-zh-01.png",
+      "kind": "degraded",
+      "language": "zh-Hans",
+      "profile": "generic",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "TF10-9001",
+        "document_date": "2026-11-30",
+        "supplier_name": "Pacific Fictional Trading Pte Ltd",
+        "buyer_name": "Example Buyer Limited",
+        "currency": "USD",
+        "subtotal": "220.50",
+        "total_amount": "220.50",
+        "lines": [
+          {
+            "supplier_sku": "PFT-1001",
+            "description": "Stainless fastener kit",
+            "quantity": "18",
+            "unit_price": "4.25",
+            "line_amount": "76.50"
+          },
+          {
+            "supplier_sku": "PFT-1002",
+            "description": "Rubber gasket set 50mm",
+            "quantity": "24",
+            "unit_price": "2.10",
+            "line_amount": "50.40"
+          },
+          {
+            "supplier_sku": "PFT-1003",
+            "description": "Anodised bracket 120mm",
+            "quantity": "12",
+            "unit_price": "7.80",
+            "line_amount": "93.60"
+          }
+        ]
+      }
+    }
+  ]
+}

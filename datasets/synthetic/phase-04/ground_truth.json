@@ -1,0 +1,2975 @@
+{
+  "dataset": "TradeFlow synthetic Phase 4 document dataset",
+  "synthetic": true,
+  "generator": "scripts/generate_phase4_dataset.py",
+  "seed": 20260401,
+  "notes": "All documents are synthetic. Layouts model three supplier formats; scanned variants are rasterised and degraded; defects expect specific rules.",
+  "documents": [
+    {
+      "filename": "defect-invalid-hs.pdf",
+      "kind": "defect",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-DEF-002",
+        "document_date": "2026-09-18",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "942.5000",
+        "total": "942.5000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "40",
+          "unit_price": "3.25",
+          "line_amount": "130.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "HS-001"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "defect-missing-currency.pdf",
+      "kind": "defect",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-DEF-004",
+        "document_date": "2026-09-20",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "389.3750",
+        "total": "389.3750",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "12.5",
+          "unit_price": "18.75",
+          "line_amount": "234.3750"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "18.75",
+            "line_amount": "234.3750"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "DOC-REQ-001"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "defect-price.pdf",
+      "kind": "defect",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-DEF-006",
+        "document_date": "2026-09-22",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "1670.0000",
+        "total": "1670.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "24.80",
+          "line_amount": "620.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "24.80",
+            "line_amount": "620.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "PRICE-002"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "defect-quantity.pdf",
+      "kind": "defect",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-DEF-005",
+        "document_date": "2026-09-21",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "310.0000",
+        "total": "310.0000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "0",
+          "unit_price": "7.10",
+          "line_amount": "0"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "0",
+            "unit_price": "7.10",
+            "line_amount": "0"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "QTY-001"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "defect-unknown-sku.pdf",
+      "kind": "defect",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-DEF-001",
+        "document_date": "2026-09-17",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "1174.0000",
+        "total": "1174.0000",
+        "first_line": {
+          "supplier_sku": "SZ-9999",
+          "quantity": "25",
+          "unit_price": "42.00",
+          "line_amount": "1050.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-9999",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "SKU-002",
+        "HS-002"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "defect-wrong-total.pdf",
+      "kind": "defect",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-DEF-003",
+        "document_date": "2026-09-19",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "5195.0000",
+        "total": "5195.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "12.5",
+          "unit_price": "12.40",
+          "line_amount": "155.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [
+        "FIN-005"
+      ],
+      "expect_failure": null
+    },
+    {
+      "filename": "duplicate-of-invoice-01.pdf",
+      "kind": "duplicate",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {},
+      "expected_rule_ids": [],
+      "expect_failure": "duplicate_document"
+    },
+    {
+      "filename": "european-textile-image-01.png",
+      "kind": "image",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-I001",
+        "document_date": "2026-04-01",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "6937.5000",
+        "total": "6937.5000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "120",
+          "unit_price": "18.75",
+          "line_amount": "2250.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "18.75",
+            "line_amount": "4687.5000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-image-02.jpg",
+      "kind": "image",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-I002",
+        "document_date": "2026-04-02",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "3550.0000",
+        "total": "3550.0000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "250",
+          "unit_price": "7.10",
+          "line_amount": "1775.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-image-03.tiff",
+      "kind": "image",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-I003",
+        "document_date": "2026-04-03",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "4588.0000",
+        "total": "4588.0000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "250",
+          "unit_price": "12.40",
+          "line_amount": "3100.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-invoice-01.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-INV-2026-001",
+        "document_date": "2026-03-24",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "11386.0000",
+        "total": "11386.0000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "120",
+          "unit_price": "3.25",
+          "line_amount": "390.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "42.00",
+            "line_amount": "10500.0000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "12.40",
+            "line_amount": "496.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-invoice-02.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-INV-2026-002",
+        "document_date": "2026-03-25",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 4,
+        "currency": "USD",
+        "subtotal": "5024.2500",
+        "total": "5049.2500",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "10",
+          "unit_price": "12.40",
+          "line_amount": "124.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "18.75",
+            "line_amount": "4687.5000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-invoice-03.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-INV-2026-003",
+        "document_date": "2026-03-26",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 5,
+        "currency": "USD",
+        "subtotal": "1722.5000",
+        "total": "1722.5000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "3.25",
+          "line_amount": "130.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-invoice-04.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-INV-2026-004",
+        "document_date": "2026-03-27",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 6,
+        "currency": "USD",
+        "subtotal": "13809.3750",
+        "total": "13834.3750",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "18.75",
+          "line_amount": "750.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "12.5",
+            "unit_price": "18.75",
+            "line_amount": "234.3750"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "42.00",
+            "line_amount": "10500.0000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-packing-01.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-PL-2026-109",
+        "document_date": "2026-06-18",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "package_quantity": "2"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-packing-02.pdf",
+      "kind": "native_pdf",
+      "profile": "european-textile",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "EU-PL-2026-110",
+        "document_date": "2026-06-19",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 3,
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "120",
+          "package_quantity": "6"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-price-list-01.csv",
+      "kind": "spreadsheet",
+      "profile": "european-textile",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "18.75"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "25",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "25",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "42.00"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-price-list-02.csv",
+      "kind": "spreadsheet",
+      "profile": "european-textile",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "10",
+          "unit_price": "12.40"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "3.25"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "3.25"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-price-list.xlsx",
+      "kind": "spreadsheet",
+      "profile": "european-textile",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 5,
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "7.10"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "40",
+            "unit_price": "3.25"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "25",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "10",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "42.00"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "european-textile-scanned-01.pdf",
+      "kind": "scanned_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-S001",
+        "document_date": "2026-03-28",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "324.6250",
+        "total": "324.6250",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "7.10",
+          "line_amount": "284.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "7.10",
+            "line_amount": "284.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 0.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "filename": "european-textile-scanned-02.pdf",
+      "kind": "scanned_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-S002",
+        "document_date": "2026-03-29",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "3217.5000",
+        "total": "3217.5000",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "12.5",
+          "unit_price": "12.40",
+          "line_amount": "155.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": -2.5,
+        "scale": 0.7
+      }
+    },
+    {
+      "filename": "european-textile-scanned-03.pdf",
+      "kind": "scanned_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-S003",
+        "document_date": "2026-03-30",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 4,
+        "currency": "USD",
+        "subtotal": "2305.2500",
+        "total": "2305.2500",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "42.00",
+          "line_amount": "1680.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "42.00",
+            "line_amount": "1680.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "25",
+            "unit_price": "18.75",
+            "line_amount": "468.7500"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 1.8,
+        "scale": 0.85
+      }
+    },
+    {
+      "filename": "european-textile-scanned-04.pdf",
+      "kind": "scanned_pdf",
+      "profile": "european-textile",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "EU-INV-S004",
+        "document_date": "2026-03-31",
+        "supplier_name": "Europäische Fiktive Textil GmbH",
+        "line_count": 5,
+        "currency": "USD",
+        "subtotal": "10702.2500",
+        "total": "10702.2500",
+        "first_line": {
+          "supplier_sku": "EU-3001",
+          "quantity": "40",
+          "unit_price": "12.40",
+          "line_amount": "496.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "40",
+            "unit_price": "12.40",
+            "line_amount": "496.0000"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "250",
+            "unit_price": "18.75",
+            "line_amount": "4687.5000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "EU-3002",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          },
+          {
+            "supplier_sku": "EU-3001",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 3.2,
+        "scale": 0.6
+      }
+    },
+    {
+      "filename": "hongkong-trading-image-01.png",
+      "kind": "image",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-I001",
+        "document_date": "2026-03-21",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "391.2500",
+        "total": "391.2500",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "12.40",
+          "line_amount": "310.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "3.25",
+            "line_amount": "81.2500"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-image-02.jpg",
+      "kind": "image",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-I002",
+        "document_date": "2026-03-22",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "1576.7500",
+        "total": "1576.7500",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "12.5",
+          "unit_price": "7.10",
+          "line_amount": "88.7500"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-image-03.tiff",
+      "kind": "image",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-I003",
+        "document_date": "2026-03-23",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "1902.0000",
+        "total": "1902.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "42.00",
+          "line_amount": "1050.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "7.10",
+            "line_amount": "852.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-invoice-01.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-INV-2026-001",
+        "document_date": "2026-03-13",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 3,
+        "currency": "HKD",
+        "subtotal": "5597.5000",
+        "total": "5597.5000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "12.5",
+          "unit_price": "42.00",
+          "line_amount": "525.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "42.00",
+            "line_amount": "525.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-invoice-02.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-INV-2026-002",
+        "document_date": "2026-03-14",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 4,
+        "currency": "HKD",
+        "subtotal": "3833.5000",
+        "total": "3858.5000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "40",
+          "unit_price": "12.40",
+          "line_amount": "496.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "12.40",
+            "line_amount": "496.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-invoice-03.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-INV-2026-003",
+        "document_date": "2026-03-15",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 5,
+        "currency": "HKD",
+        "subtotal": "1931.8750",
+        "total": "1931.8750",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "3.25",
+          "line_amount": "81.2500"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "3.25",
+            "line_amount": "81.2500"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-invoice-04.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-INV-2026-004",
+        "document_date": "2026-03-16",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 6,
+        "currency": "HKD",
+        "subtotal": "5182.5000",
+        "total": "5207.5000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "3.25",
+          "line_amount": "81.2500"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "3.25",
+            "line_amount": "81.2500"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "10",
+            "unit_price": "18.75",
+            "line_amount": "187.5000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "18.75",
+            "line_amount": "468.7500"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-packing-01.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-PL-2026-107",
+        "document_date": "2026-06-16",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "120",
+          "package_quantity": "6"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-packing-02.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-PL-2026-108",
+        "document_date": "2026-06-17",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 3,
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "12.5",
+          "package_quantity": "4"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-price-list-01.csv",
+      "kind": "spreadsheet",
+      "profile": "hongkong-trading",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "10",
+          "unit_price": "18.75"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "250",
+            "unit_price": "18.75"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-price-list-02.csv",
+      "kind": "spreadsheet",
+      "profile": "hongkong-trading",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "10",
+          "unit_price": "7.10"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "3.25"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "3.25"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-price-list.xlsx",
+      "kind": "spreadsheet",
+      "profile": "hongkong-trading",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 5,
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "12.40"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "10",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "40",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "7.10"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-proforma-01.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "proforma_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-PRO-2026-001",
+        "document_date": "2026-06-12",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "1899.0000",
+        "total": "1899.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "250",
+          "unit_price": "7.10",
+          "line_amount": "1775.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-proforma-02.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "proforma_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-PRO-2026-002",
+        "document_date": "2026-06-13",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 3,
+        "currency": "HKD",
+        "subtotal": "340.0000",
+        "total": "340.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "10",
+          "unit_price": "3.25",
+          "line_amount": "32.5000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "7.10",
+            "line_amount": "177.5000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-purchase-order.pdf",
+      "kind": "native_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "purchase_order",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "HK-REF-2026-112",
+        "document_date": "2026-06-21",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 3,
+        "currency": "HKD",
+        "subtotal": "3239.0000",
+        "total": "3239.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "10",
+          "unit_price": "7.10",
+          "line_amount": "71.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "10",
+            "unit_price": "7.10",
+            "line_amount": "71.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "42.00",
+            "line_amount": "1680.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "hongkong-trading-scanned-01.pdf",
+      "kind": "scanned_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-S001",
+        "document_date": "2026-03-17",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 2,
+        "currency": "HKD",
+        "subtotal": "1284.3750",
+        "total": "1284.3750",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "25",
+          "unit_price": "42.00",
+          "line_amount": "1050.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "12.5",
+            "unit_price": "18.75",
+            "line_amount": "234.3750"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 0.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "filename": "hongkong-trading-scanned-02.pdf",
+      "kind": "scanned_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-S002",
+        "document_date": "2026-03-18",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 3,
+        "currency": "HKD",
+        "subtotal": "12046.0000",
+        "total": "12046.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "250",
+          "unit_price": "42.00",
+          "line_amount": "10500.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "250",
+            "unit_price": "42.00",
+            "line_amount": "10500.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "40",
+            "unit_price": "12.40",
+            "line_amount": "496.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": -2.5,
+        "scale": 0.7
+      }
+    },
+    {
+      "filename": "hongkong-trading-scanned-03.pdf",
+      "kind": "scanned_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-S003",
+        "document_date": "2026-03-19",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 4,
+        "currency": "HKD",
+        "subtotal": "3728.5000",
+        "total": "3728.5000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "12.5",
+          "unit_price": "7.10",
+          "line_amount": "88.7500"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "10",
+            "unit_price": "7.10",
+            "line_amount": "71.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "25",
+            "unit_price": "18.75",
+            "line_amount": "468.7500"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 1.8,
+        "scale": 0.85
+      }
+    },
+    {
+      "filename": "hongkong-trading-scanned-04.pdf",
+      "kind": "scanned_pdf",
+      "profile": "hongkong-trading",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "HK-INV-S004",
+        "document_date": "2026-03-20",
+        "supplier_name": "Hong Kong Fictional Trading Limited",
+        "line_count": 5,
+        "currency": "HKD",
+        "subtotal": "6286.0000",
+        "total": "6286.0000",
+        "first_line": {
+          "supplier_sku": "HK-2001",
+          "quantity": "120",
+          "unit_price": "18.75",
+          "line_amount": "2250.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          },
+          {
+            "supplier_sku": "HK-2002",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "HK-2001",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 3.2,
+        "scale": 0.6
+      }
+    },
+    {
+      "filename": "malformed-corrupt.xlsx",
+      "kind": "malformed",
+      "profile": "generic",
+      "document_type": "unknown",
+      "needs_ocr": false,
+      "expected": {},
+      "expected_rule_ids": [],
+      "expect_failure": "malformed_document"
+    },
+    {
+      "filename": "malformed-truncated.pdf",
+      "kind": "malformed",
+      "profile": "generic",
+      "document_type": "unknown",
+      "needs_ocr": false,
+      "expected": {},
+      "expected_rule_ids": [],
+      "expect_failure": "malformed_document"
+    },
+    {
+      "filename": "shenzhen-electronics-image-01.png",
+      "kind": "image",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-I001",
+        "document_date": "2026-03-10",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "1768.7500",
+        "total": "1768.7500",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "12.5",
+          "unit_price": "7.10",
+          "line_amount": "88.7500"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "40",
+            "unit_price": "42.00",
+            "line_amount": "1680.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-image-02.jpg",
+      "kind": "image",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-I002",
+        "document_date": "2026-03-11",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "5080.6250",
+        "total": "5080.6250",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "12.5",
+          "unit_price": "3.25",
+          "line_amount": "40.6250"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-image-03.tiff",
+      "kind": "image",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-I003",
+        "document_date": "2026-03-12",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "5565.0000",
+        "total": "5565.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "42.00",
+          "line_amount": "5040.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "42.00",
+            "line_amount": "525.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-01.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-2026-001",
+        "document_date": "2026-03-02",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "755.0000",
+        "total": "755.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "unit_price": "18.75",
+          "line_amount": "187.5000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "18.75",
+            "line_amount": "187.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "7.10",
+            "line_amount": "177.5000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-02.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-2026-002",
+        "document_date": "2026-03-03",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 4,
+        "currency": "USD",
+        "subtotal": "9153.7500",
+        "total": "9178.7500",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "18.75",
+          "line_amount": "2250.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-03.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-2026-003",
+        "document_date": "2026-03-04",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 5,
+        "currency": "USD",
+        "subtotal": "6518.7500",
+        "total": "6518.7500",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "3.25",
+          "line_amount": "390.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "18.75",
+            "line_amount": "468.7500"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-04.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-2026-004",
+        "document_date": "2026-03-05",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 6,
+        "currency": "USD",
+        "subtotal": "4406.8750",
+        "total": "4431.8750",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "18.75",
+          "line_amount": "2250.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "25",
+            "unit_price": "3.25",
+            "line_amount": "81.2500"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-01.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-MP-001",
+        "document_date": "2026-07-01",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 10,
+        "currency": "USD",
+        "subtotal": "4150.7500",
+        "total": "4150.7500",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "12.40",
+          "line_amount": "1488.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "25",
+            "unit_price": "7.10",
+            "line_amount": "177.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "18.75",
+            "line_amount": "187.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "18.75",
+            "line_amount": "468.7500"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "7.10",
+            "line_amount": "177.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "42.00",
+            "line_amount": "525.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "40",
+            "unit_price": "7.10",
+            "line_amount": "284.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-02.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-MP-002",
+        "document_date": "2026-07-02",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 14,
+        "currency": "USD",
+        "subtotal": "17120.2500",
+        "total": "17120.2500",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "40",
+          "unit_price": "18.75",
+          "line_amount": "750.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "12.40",
+            "line_amount": "124.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "3.25",
+            "line_amount": "390.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "18.75",
+            "line_amount": "4687.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "7.10",
+            "line_amount": "88.7500"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-03.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-INV-MP-003",
+        "document_date": "2026-07-03",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 18,
+        "currency": "USD",
+        "subtotal": "22622.0000",
+        "total": "22622.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "12.5",
+          "unit_price": "3.25",
+          "line_amount": "40.6250"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "25",
+            "unit_price": "7.10",
+            "line_amount": "177.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "40",
+            "unit_price": "42.00",
+            "line_amount": "1680.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "12.40",
+            "line_amount": "1488.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "42.00",
+            "line_amount": "525.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "18.75",
+            "line_amount": "4687.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "18.75",
+            "line_amount": "234.3750"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "3.25",
+            "line_amount": "130.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "7.10",
+            "line_amount": "284.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-packing-01.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-PL-2026-105",
+        "document_date": "2026-06-14",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "40",
+          "package_quantity": "2"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-packing-02.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "packing_list",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-PL-2026-106",
+        "document_date": "2026-06-15",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 3,
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "package_quantity": "6"
+        }
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-price-list-01.csv",
+      "kind": "spreadsheet",
+      "profile": "shenzhen-electronics",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "unit_price": "12.40"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "7.10"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-price-list-02.csv",
+      "kind": "spreadsheet",
+      "profile": "shenzhen-electronics",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 4,
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "120",
+          "unit_price": "18.75"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "12.40"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "7.10"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-price-list.xlsx",
+      "kind": "spreadsheet",
+      "profile": "shenzhen-electronics",
+      "document_type": "supplier_price_list",
+      "needs_ocr": false,
+      "expected": {
+        "line_count": 5,
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "12.5",
+          "unit_price": "7.10"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "7.10"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "18.75"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "42.00"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "3.25"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "3.25"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-proforma-01.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "proforma_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-PRO-2026-001",
+        "document_date": "2026-06-10",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "452.5000",
+        "total": "452.5000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "unit_price": "3.25",
+          "line_amount": "32.5000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-proforma-02.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "proforma_invoice",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-PRO-2026-002",
+        "document_date": "2026-06-11",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "3372.5000",
+        "total": "3372.5000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "25",
+          "unit_price": "12.40",
+          "line_amount": "310.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "12.40",
+            "line_amount": "310.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "3.25",
+            "line_amount": "812.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "120",
+            "unit_price": "18.75",
+            "line_amount": "2250.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-01.pdf",
+      "kind": "scanned_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-S001",
+        "document_date": "2026-03-06",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 2,
+        "currency": "USD",
+        "subtotal": "905.0000",
+        "total": "905.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "40",
+          "unit_price": "18.75",
+          "line_amount": "750.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "40",
+            "unit_price": "18.75",
+            "line_amount": "750.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "12.40",
+            "line_amount": "155.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 0.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-02.pdf",
+      "kind": "scanned_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-S002",
+        "document_date": "2026-03-07",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "154.3750",
+        "total": "154.3750",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "unit_price": "3.25",
+          "line_amount": "32.5000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "25",
+            "unit_price": "3.25",
+            "line_amount": "81.2500"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "3.25",
+            "line_amount": "40.6250"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": -2.5,
+        "scale": 0.7
+      }
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-03.pdf",
+      "kind": "scanned_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-S003",
+        "document_date": "2026-03-08",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 4,
+        "currency": "USD",
+        "subtotal": "16031.0000",
+        "total": "16031.0000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "10",
+          "unit_price": "7.10",
+          "line_amount": "71.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "7.10",
+            "line_amount": "71.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "250",
+            "unit_price": "42.00",
+            "line_amount": "10500.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 1.8,
+        "scale": 0.85
+      }
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-04.pdf",
+      "kind": "scanned_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "commercial_invoice",
+      "needs_ocr": true,
+      "expected": {
+        "document_number": "SZ-INV-S004",
+        "document_date": "2026-03-09",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 5,
+        "currency": "USD",
+        "subtotal": "9642.5000",
+        "total": "9642.5000",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "250",
+          "unit_price": "12.40",
+          "line_amount": "3100.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "12.40",
+            "line_amount": "3100.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "10",
+            "unit_price": "3.25",
+            "line_amount": "32.5000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "25",
+            "unit_price": "42.00",
+            "line_amount": "1050.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "120",
+            "unit_price": "42.00",
+            "line_amount": "5040.0000"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "10",
+            "unit_price": "42.00",
+            "line_amount": "420.0000"
+          }
+        ],
+        "page_count": 1
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null,
+      "scan": {
+        "rotate": 3.2,
+        "scale": 0.6
+      }
+    },
+    {
+      "filename": "shenzhen-electronics-supplier-quotation.pdf",
+      "kind": "native_pdf",
+      "profile": "shenzhen-electronics",
+      "document_type": "supplier_quotation",
+      "needs_ocr": false,
+      "expected": {
+        "document_number": "SZ-REF-2026-111",
+        "document_date": "2026-06-20",
+        "supplier_name": "Shenzhen Fictional Electronics Co., Ltd",
+        "line_count": 3,
+        "currency": "USD",
+        "subtotal": "2534.3750",
+        "total": "2534.3750",
+        "first_line": {
+          "supplier_sku": "SZ-1001",
+          "quantity": "250",
+          "unit_price": "7.10",
+          "line_amount": "1775.0000"
+        },
+        "lines": [
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "250",
+            "unit_price": "7.10",
+            "line_amount": "1775.0000"
+          },
+          {
+            "supplier_sku": "SZ-1002",
+            "quantity": "12.5",
+            "unit_price": "18.75",
+            "line_amount": "234.3750"
+          },
+          {
+            "supplier_sku": "SZ-1001",
+            "quantity": "12.5",
+            "unit_price": "42.00",
+            "line_amount": "525.0000"
+          }
+        ]
+      },
+      "expected_rule_ids": [],
+      "expect_failure": null
+    },
+    {
+      "filename": "unsupported-legacy.docx",
+      "kind": "unsupported",
+      "profile": "generic",
+      "document_type": "unknown",
+      "needs_ocr": false,
+      "expected": {},
+      "expected_rule_ids": [],
+      "expect_failure": "unsupported_extension"
+    }
+  ]
+}

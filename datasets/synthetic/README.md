@@ -1,0 +1,3 @@
+# Synthetic data policy
+
+All records must be explicitly marked synthetic and generated reproducibly from a versioned seed. Include normal and malformed documents, known OCR field values, supplier price and quantity discrepancies, duplicate and out-of-order events, delayed/failed connectors, customs holds, and FX missing/stale/rounding cases. Store expected outcomes separately from input artifacts. Never copy live client data into this directory. The machine-readable `reference_scenarios.json` catalog defines deterministic cases, expected outcomes and planned test types; input files and executable fixtures will be created during the relevant implementation phases. No scenario has been executed.

@@ -1,0 +1,11 @@
+# Frontend development runbook
+
+1. Follow `docs/runbooks/LOCAL_DEVELOPMENT_SETUP.md` for `.env`, PostgreSQL, migration and bootstrap. Keep the existing named `postgres_data` volume; do not run `docker compose down -v`.
+2. Start the local stack with `docker compose up -d --build backend frontend`. Open `http://127.0.0.1:3020`. Vite proxies `/api` and `/health` to backend port 3021. `VITE_API_PROXY_TARGET` is `http://backend:3021` in Compose.
+3. For host development, run `cd frontend && npm ci && npm run dev`; the proxy targets `http://127.0.0.1:3021` by default.
+4. Check `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, and `npm test -- --coverage`. Run `make backend-test` from the root for API changes. Validate `docker compose config --quiet`.
+5. Browser tests require a separately bootstrapped synthetic administrator in each synthetic organization (`phase3-admin@synthetic-1.invalid`, `phase3-admin@synthetic-2.invalid`). Set `TRADEFLOW_E2E_PASSWORD` from an approved secret source; run `cd frontend && npx playwright test`, then run the separate availability case with `TRADEFLOW_E2E_AVAILABILITY=1 npx playwright test e2e/availability.spec.ts`. Never commit credentials or browser traces that contain them. Tests create additional synthetic records and should run only on a development dataset. If the local synthetic credential is lost, rotate it locally with the application hasher inside the backend container and keep the value in a mode-0600 file outside version control (`.env.phase3-e2e-password`):
+   `docker compose exec -T -e TRADEFLOW_LOCAL_PW="$(cat .env.phase3-e2e-password)" backend python -c "..."` using `backend.app.security.auth.hash_password` and a scoped `app_user` update. Rotating a synthetic development account is not a substitute for the application password-reset workflow.
+6. Run `npm audit`, Python `pip-audit`, the heuristic secret scanner, and a dedicated Gitleaks scan when installed. Retain actual output under evidence. Do not equate heuristic scanning with Gitleaks.
+
+The frontend container currently serves the Vite development server; production static serving, TLS, and secret injection belong to a future deployment phase. After a backend or frontend source edit, rebuild the corresponding container before interpreting browser results. Do not delete the database volume while refreshing images.

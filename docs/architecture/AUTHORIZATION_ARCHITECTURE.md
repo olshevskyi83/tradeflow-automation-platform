@@ -1,0 +1,7 @@
+# Phase 2 authorization architecture
+
+The permission catalog and role policy live in `backend/app/security/permissions.py`. On organization bootstrap, six roles are created and assigned a versioned set of granular permission codes. Route dependencies evaluate the current user's role-permission joins on the server for every request. Missing sessions yield 401; missing permission yields 403. No frontend-only authorization is trusted. The complete [role-permission matrix](../specifications/RBAC_PERMISSION_MATRIX.md) distinguishes usable Phase 2 permissions from future module permissions.
+
+Only Administrator receives `user.write`, `role.write`, and integration configuration permissions by default. `role.write` allows permission assignment to non-Administrator roles; the Administrator policy is immutable through the API. Role IDs must belong to the same organization as the target user. The last active Administrator cannot be disabled or stripped of the role. Administrative password reset revokes sessions. These checks are in API/service logic, while composite keys prevent cross-organization role link insertion at the database layer.
+
+Permission names for document, order, shipment, reporting, and workflow operations are reserved; they do not imply those modules or endpoints are implemented. The catalog is seeded deterministically and is not client-approved policy. Before production, process owners must confirm separation of duties and approval thresholds.

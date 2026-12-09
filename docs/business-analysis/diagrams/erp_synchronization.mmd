@@ -1,0 +1,20 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["Accepted PO change"]
+  class n0 gate;
+  n1["Durable outbox"]
+  class n1 task;
+  n0 --> n1
+  n2["Map ERP fields"]
+  class n2 task;
+  n1 --> n2
+  n3["Idempotent API call"]
+  class n3 task;
+  n2 --> n3
+  n4["Acknowledge or conflict queue"]
+  class n4 task;
+  n3 --> n4
+  n5["Audit"]
+  class n5 gate;
+  n4 --> n5

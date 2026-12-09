@@ -1,0 +1,410 @@
+{
+  "generated_by": "scripts/generate_phase4_dataset.py",
+  "seed": 20260401,
+  "document_count": 67,
+  "total_bytes": 21953688,
+  "files": [
+    {
+      "filename": "defect-invalid-hs.pdf",
+      "bytes": 2287,
+      "sha256": "ceef247d1f06b7e8e9403632a9d815901d6eb855a57a92626f83951885f80132",
+      "kind": "defect"
+    },
+    {
+      "filename": "defect-missing-currency.pdf",
+      "bytes": 2192,
+      "sha256": "d935c6a869441efda82ab74fd0084c98d0c5383611a32ffbabd20fc8daa89b6e",
+      "kind": "defect"
+    },
+    {
+      "filename": "defect-price.pdf",
+      "bytes": 2208,
+      "sha256": "0c7b73e3bad9bb5757ff928263c59cba46a554b4f90b55a2b53f995bb805a4a6",
+      "kind": "defect"
+    },
+    {
+      "filename": "defect-quantity.pdf",
+      "bytes": 2262,
+      "sha256": "59dbdb4f3f15e54cefb0702ea7a1d8c3a9cf04c14e3f35ebaee7d064f6c92c84",
+      "kind": "defect"
+    },
+    {
+      "filename": "defect-unknown-sku.pdf",
+      "bytes": 2298,
+      "sha256": "dfe7ae48c2d7ce6ea9eaf75b07c5d24755d4af7e00582538d07b79ccb95a4afc",
+      "kind": "defect"
+    },
+    {
+      "filename": "defect-wrong-total.pdf",
+      "bytes": 2305,
+      "sha256": "034bc612ccc2101e51ab1701e5a882e14c33e66cd30649df491a6f49b62131c4",
+      "kind": "defect"
+    },
+    {
+      "filename": "duplicate-of-invoice-01.pdf",
+      "bytes": 2342,
+      "sha256": "6fcf1162c7f57b5ee05138cf9b947ad7d1387023d978d9ce61d903c8daf4c30d",
+      "kind": "duplicate"
+    },
+    {
+      "filename": "european-textile-image-01.png",
+      "bytes": 108389,
+      "sha256": "9a42982ee9743ecfbef3bd847eec6c065dcef8214dc9244c70811d3c52c98318",
+      "kind": "image"
+    },
+    {
+      "filename": "european-textile-image-02.jpg",
+      "bytes": 76799,
+      "sha256": "843c12a16d3a0521a3662d3cd8b289ccf3b438112d6672439c1974044c2ba9e1",
+      "kind": "image"
+    },
+    {
+      "filename": "european-textile-image-03.tiff",
+      "bytes": 6830000,
+      "sha256": "84b7ba571fd0ec1dd4d9fdea58656b3bd59cc852084a004fd17cbf9472225eef",
+      "kind": "image"
+    },
+    {
+      "filename": "european-textile-invoice-01.pdf",
+      "bytes": 2323,
+      "sha256": "22de961b847b91fe85ae7fcc8307adef96ce1154323accfe78c4997e632e89c6",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-invoice-02.pdf",
+      "bytes": 2395,
+      "sha256": "8c8ea42a361d3fdd3a301bdddc6fc4419d2cd59e55c590fcc1e6abad1e76e142",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-invoice-03.pdf",
+      "bytes": 2406,
+      "sha256": "1cd3fdb1ef1bc7ca89788c6d2a9fff092c486eda21f007c80ac93fd8e3f4cc5e",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-invoice-04.pdf",
+      "bytes": 2504,
+      "sha256": "f2dfcfd69c1d2aa2754d34f2b53d0895c630167543bdb0829bbdada26a2b765d",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-packing-01.pdf",
+      "bytes": 2235,
+      "sha256": "b0ece4e45943aa8d14ba772585faac2b2be715413f49d6471d922f8f227999ff",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-packing-02.pdf",
+      "bytes": 2287,
+      "sha256": "5953e88f3ddad2a82c3e77d1c6a3fed611051a372d43aef1bcdb739fb8648667",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "european-textile-price-list-01.csv",
+      "bytes": 307,
+      "sha256": "11672e9bae7f36fbf1d00ae75d93c74de90280ff0cca52f92a3dc967271d650e",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "european-textile-price-list-02.csv",
+      "bytes": 305,
+      "sha256": "3405f387926c5c60c69223f22f16edb49218a1dac90886384f87af4725b978ed",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "european-textile-price-list.xlsx",
+      "bytes": 5231,
+      "sha256": "fcdfdf355701c112368d440e82e4dfb01b417f46a878eb31835d93b2cc6d63b8",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "european-textile-scanned-01.pdf",
+      "bytes": 86220,
+      "sha256": "a6f89dc34746e71b181e7376bd81c4d7dcdfc4d7b3711c67158a2bd8fa3a5cce",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "european-textile-scanned-02.pdf",
+      "bytes": 60514,
+      "sha256": "f2fa534acef8ce97a037ad86545837face8068f40ba4c9ab208c46cd83c16918",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "european-textile-scanned-03.pdf",
+      "bytes": 74814,
+      "sha256": "ecba930855dea28333adb5e0fc5b6ce675649fdc4e6af19b9b6cb387cdec56f6",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "european-textile-scanned-04.pdf",
+      "bytes": 52681,
+      "sha256": "369abaa4ee0b1b71b556e822e8924ecf5afada15f4420fa7ca72c11c90a76c89",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "hongkong-trading-image-01.png",
+      "bytes": 95397,
+      "sha256": "7699651f878071d97f321618aec731586cb1a11c8a3bed0489d8fb71de23282e",
+      "kind": "image"
+    },
+    {
+      "filename": "hongkong-trading-image-02.jpg",
+      "bytes": 72439,
+      "sha256": "998dd84217d25ef09e42f69869fd2d5d06b210b399ecf0fde945476f5fd87627",
+      "kind": "image"
+    },
+    {
+      "filename": "hongkong-trading-image-03.tiff",
+      "bytes": 6830000,
+      "sha256": "88246b7f214d644fbc5f09c34c942de588850378e7eb839a6936f601fe8f78f2",
+      "kind": "image"
+    },
+    {
+      "filename": "hongkong-trading-invoice-01.pdf",
+      "bytes": 2263,
+      "sha256": "480eb64b40bfaf1d4ed0d814558dff6ca412351d4a1bd5ed49a41957edb8cea1",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-invoice-02.pdf",
+      "bytes": 2335,
+      "sha256": "aadafac44eb39fcee311d84e5bab6e6dee3968cac1b1f2c3b31894c55bdcf91a",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-invoice-03.pdf",
+      "bytes": 2355,
+      "sha256": "6cd0f48b3017d7c64c9e4311ec9c1700526701fd56cc3f84fe3886c10c079ab5",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-invoice-04.pdf",
+      "bytes": 2428,
+      "sha256": "90d380b52684cf530c9f578df58978003b990050367792f12a91f2db3abf5af2",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-packing-01.pdf",
+      "bytes": 2207,
+      "sha256": "33a087f8c5596463fe1385c5f49d00a6b91a95bd25871606c0ec60317f7ee1f9",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-packing-02.pdf",
+      "bytes": 2264,
+      "sha256": "b96376be3fe1c931ef91305f6ced6fb53e70218d9d0ab801d5bd5138ce8680fd",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-price-list-01.csv",
+      "bytes": 312,
+      "sha256": "1d0389fe10842ecf03440cae64ce8994e3740a6969320b615ab7532a862e7b5f",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "hongkong-trading-price-list-02.csv",
+      "bytes": 309,
+      "sha256": "a099b7747d6df123b3e2541d4a37a9ebc5b196abcf997556acd965ef576b01bf",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "hongkong-trading-price-list.xlsx",
+      "bytes": 5230,
+      "sha256": "198e92c0fa244b21eff7f3c28f78ef0fff83608f6acbdc0985269466d2d7475f",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "hongkong-trading-proforma-01.pdf",
+      "bytes": 2212,
+      "sha256": "123ddb0306bf3088afe506feef931ee2cb3941f446094314a4c84ea9a137cd46",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-proforma-02.pdf",
+      "bytes": 2254,
+      "sha256": "b119742e99e000b0dfece59bd3ad886c54aec5436fe7ea05e6fec7e723b91c5f",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-purchase-order.pdf",
+      "bytes": 2259,
+      "sha256": "95e4ff6dff44d9968e57b76e70da99a865a33bae034163e612810f013ff78a2c",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "hongkong-trading-scanned-01.pdf",
+      "bytes": 82333,
+      "sha256": "bfed4e272f8e26251bbf223630239708b9982aaf963f2a5e79093186d60a6f45",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "hongkong-trading-scanned-02.pdf",
+      "bytes": 57382,
+      "sha256": "9fa907dc98edf7a890bec73f90a7c7da2521d11267837765ea0a2383232dc74f",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "hongkong-trading-scanned-03.pdf",
+      "bytes": 71366,
+      "sha256": "998f1ea0039e06f53cb049b39ae314ed1a416edaa01698731e9676124fa11003",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "hongkong-trading-scanned-04.pdf",
+      "bytes": 50483,
+      "sha256": "e86245987b10930d05eb5a9c3ddac530eaed4262ef886dba69b0954c66bc5101",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "malformed-corrupt.xlsx",
+      "bytes": 24,
+      "sha256": "7037513f7f6b492dc3a71c4b8530aefea5cf0a66d7b12c21cc175c5e4b2ada87",
+      "kind": "malformed"
+    },
+    {
+      "filename": "malformed-truncated.pdf",
+      "bytes": 23,
+      "sha256": "e99008f0c8fc8e13a64c03d0843c94b1be23e965d298451bfdd67b4967ad2f4a",
+      "kind": "malformed"
+    },
+    {
+      "filename": "shenzhen-electronics-image-01.png",
+      "bytes": 111777,
+      "sha256": "78b654eee148286e0c88a218542c50cf1eaf150dee4c402b477a90898cc221fc",
+      "kind": "image"
+    },
+    {
+      "filename": "shenzhen-electronics-image-02.jpg",
+      "bytes": 79790,
+      "sha256": "1001e6b6391d917979165dc458f4967cd55ff2adc9b39681d4b07ccf44cdfb03",
+      "kind": "image"
+    },
+    {
+      "filename": "shenzhen-electronics-image-03.tiff",
+      "bytes": 6830000,
+      "sha256": "d0bc10ebea4de2dfe23d28515974b62d4f09d471d8b79bba428ca38ac8229fa4",
+      "kind": "image"
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-01.pdf",
+      "bytes": 2342,
+      "sha256": "6fcf1162c7f57b5ee05138cf9b947ad7d1387023d978d9ce61d903c8daf4c30d",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-02.pdf",
+      "bytes": 2420,
+      "sha256": "11afdcd895520ac49ecd7d51e6629187afbb37b013df3c0ec862d728d8c0338e",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-03.pdf",
+      "bytes": 2436,
+      "sha256": "5d474e9d5aaf29315534e74fd75ab94cc077f6aaeb27b904849028bc7e527691",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-invoice-04.pdf",
+      "bytes": 2513,
+      "sha256": "de7953e3d109073797d3a04913908a819668251cce7f867915767625f8fdffdf",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-01.pdf",
+      "bytes": 2660,
+      "sha256": "d625e655fa0376cc1e0228c0e325fc7f4f825b492a8be4e38c4063b2ae7cce4a",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-02.pdf",
+      "bytes": 2820,
+      "sha256": "0620402a529a445056249f1a21579613663a29827d4e39e1a5e1014b3e8f3df8",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-multipage-03.pdf",
+      "bytes": 3025,
+      "sha256": "4ac02e8d46a9b34888bcbf759900f7b129468d98917b14155bbb9a253a0a99a4",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-packing-01.pdf",
+      "bytes": 2219,
+      "sha256": "113d815f2caf967b482a5deba93c07c0fdae49cff23f2606f6c5a035e5779be0",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-packing-02.pdf",
+      "bytes": 2265,
+      "sha256": "75a2b5ac4503e0421c2320323bd76ff4d62bb4433768df2eebac0595cfb33f92",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-price-list-01.csv",
+      "bytes": 304,
+      "sha256": "ae2260397f80a4c78d7f14f317bfc95247100ede8e169f3b0e7dbed04ae05d6e",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "shenzhen-electronics-price-list-02.csv",
+      "bytes": 305,
+      "sha256": "f88ecb69545ffffbbd537d245d35270e440fca6ab2e4569750fdbfa5f96e7dee",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "shenzhen-electronics-price-list.xlsx",
+      "bytes": 5229,
+      "sha256": "fedf3d8b2ca96b7e42bfdc30469f359b1f3c114ead5e94eb7b22c20c08612d67",
+      "kind": "spreadsheet"
+    },
+    {
+      "filename": "shenzhen-electronics-proforma-01.pdf",
+      "bytes": 2294,
+      "sha256": "8303e41994552b0a2b89998c835982636a626f0edb1b577b677d42dbd1a4c72d",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-proforma-02.pdf",
+      "bytes": 2349,
+      "sha256": "02d3ee5acd5a9a1bdcb5ab369ebb724457829cd9a527759c4c2061118bd49a71",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-01.pdf",
+      "bytes": 89663,
+      "sha256": "1a44fc41b2c28e6e3a766c599625a4b40f719134e5212e2afb7088b4d814e61c",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-02.pdf",
+      "bytes": 62556,
+      "sha256": "5d5423ed2106229e87b4009d2ddea3e44d4dbfca4b2a07fe88a317f522b2e6f6",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-03.pdf",
+      "bytes": 78114,
+      "sha256": "b64de530ff240a86a0f8303590506e09c79a59c6048c4da67dc2ae1596dd0cb7",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-scanned-04.pdf",
+      "bytes": 55056,
+      "sha256": "3bee6abfe617c5f7457e0deaa7f682341fdb111212a88fc8641991a3496acadc",
+      "kind": "scanned_pdf"
+    },
+    {
+      "filename": "shenzhen-electronics-supplier-quotation.pdf",
+      "bytes": 2350,
+      "sha256": "9c8cd6de4378c7a8c25ebf4e80dffbe3b47f918173dbd61ae3fedb2820e81e4f",
+      "kind": "native_pdf"
+    },
+    {
+      "filename": "unsupported-legacy.docx",
+      "bytes": 22,
+      "sha256": "d6a5c610e33015591bf76545a76d2287973a4478519e37dba4151659a257c590",
+      "kind": "unsupported"
+    }
+  ]
+}

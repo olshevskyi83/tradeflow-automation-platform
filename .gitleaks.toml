@@ -1,0 +1,23 @@
+# Gitleaks configuration for the TradeFlow publication snapshot.
+# Default rules are used unchanged; the allowlist covers non-secret configuration identifiers and
+# local-only artifact paths that never contain credentials.
+title = "TradeFlow Automation Platform — publication snapshot"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local-only artifact paths and non-secret configuration identifiers"
+paths = [
+    '''^infrastructure/nginx/tls/''',
+    '''^frontend/test-results/''',
+    '''^frontend/playwright-report/''',
+]
+regexes = [
+    # Public key fingerprints and non-secret configuration identifiers (matched on the line).
+    '''host_key_sha256''',
+    '''ORG_KEY = "SYNTHETIC''',
+    '''TRADEFLOW_EXPOSE_API_DOCS''',
+]
+regexTarget = "line"
+

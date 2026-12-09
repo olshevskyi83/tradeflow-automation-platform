@@ -1,0 +1,11 @@
+erDiagram
+  Organization ||--o{ Supplier : manages
+  Supplier ||--o{ SupplierQuotation : quotes
+  SupplierQuotation ||--o{ QuotationLine : contains
+  PurchaseOrder ||--o{ PurchaseOrderLine : contains
+  PurchaseOrder ||--o{ TradeDocument : references
+  PurchaseOrder ||--o{ Shipment : fulfilled_by
+  PurchaseOrder ||--o{ ReconciliationRecord : reconciled_by
+  ExchangeRate ||--o{ ReconciliationRecord : applied_to
+  Shipment ||--o{ ShipmentEvent : observed_by
+  PurchaseOrder ||--o{ AuditEvent : audited_by

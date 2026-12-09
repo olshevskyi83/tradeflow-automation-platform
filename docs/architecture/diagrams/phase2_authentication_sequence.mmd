@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Browser
+    participant API as FastAPI
+    participant DB as PostgreSQL
+    Browser->>API: POST /api/v1/auth/login (org, email, password)
+    API->>DB: Lookup scoped active user
+    API->>API: Argon2id verify + lockout policy
+    alt valid login
+        API->>DB: Insert token and CSRF digests + audit event
+        DB-->>API: Commit
+        API-->>Browser: HttpOnly session cookie + CSRF cookie
+        Browser->>API: Mutating request + X-CSRF-Token
+        API->>DB: Check session, expiry, user, role permissions
+        API->>API: Verify CSRF cookie and header
+        API-->>Browser: Scoped response
+    else failed login
+        API->>DB: Update failure count + audit event
+        API-->>Browser: 401 invalid credentials
+    end

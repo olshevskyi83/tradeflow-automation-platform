@@ -1,0 +1,216 @@
+services:
+  db:
+    image: postgres:17.7
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${TRADEFLOW_DB_ADMIN_PASSWORD:?set TRADEFLOW_DB_ADMIN_PASSWORD}
+      POSTGRES_DB: postgres
+      POSTGRES_APP_USER: ${TRADEFLOW_DB_APP_USER:-tradeflow_app}
+      POSTGRES_APP_PASSWORD: ${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}
+      POSTGRES_APP_DB: tradeflow
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init-app.sh:/docker-entrypoint-initdb.d/init-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  backend:
+    user: "0:0"
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    ports: ["127.0.0.1:3021:3021"]
+    environment:
+      TRADEFLOW_ENVIRONMENT: development
+      TRADEFLOW_DATABASE_URL: postgresql+psycopg://${TRADEFLOW_DB_APP_USER:-tradeflow_app}:${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}@db:5432/tradeflow
+      TRADEFLOW_COOKIE_SECURE: "false"
+      TRADEFLOW_TRUSTED_HOSTS: '["localhost", "127.0.0.1", "backend", "worker"]'
+      TRADEFLOW_ALLOWED_ORIGINS: '["http://localhost:3020", "http://127.0.0.1:3020"]'
+      TRADEFLOW_EXPOSE_API_DOCS: "true"
+      TRADEFLOW_DOCUMENT_ROOT: /var/lib/tradeflow/documents
+      TRADEFLOW_DOCUMENT_OCR_LANGUAGES: '["eng"]'
+      TRADEFLOW_INTEGRATION_ROOT: /var/lib/tradeflow/integrations
+      TRADEFLOW_INTEGRATION_SECRET_KEY: ${TRADEFLOW_INTEGRATION_SECRET_KEY:?set TRADEFLOW_INTEGRATION_SECRET_KEY}
+      TRADEFLOW_INTEGRATION_ALLOWED_HOSTS: '["supplier-api-sim", "supplier-sftp-sim"]'
+      TRADEFLOW_SMTP_ENABLED: "true"
+      TRADEFLOW_SMTP_HOST: smtp-sink
+      TRADEFLOW_SMTP_PORT: "2525"
+      TRADEFLOW_SMTP_FROM: notifications@tradeflow.invalid
+      TRADEFLOW_SMTP_RECIPIENT_ALLOWLIST: '["tradeflow.invalid", "synthetic-1.invalid", "synthetic-2.invalid"]'
+      TRADEFLOW_RETENTION_DELETION_ENABLED: "false"
+      TRADEFLOW_BACKUP_STATE_PATH: /var/lib/tradeflow/backups/last-backup.json
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+      - simulator_ssh:/var/lib/tradeflow/integrations/sim-ssh:ro
+      - ./scripts:/app/scripts:ro
+      - ./evidence:/app/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    user: "0:0"
+    healthcheck:
+      disable: true
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    command: ["python", "-m", "backend.app.documents.worker"]
+    environment:
+      TRADEFLOW_ENVIRONMENT: development
+      TRADEFLOW_DATABASE_URL: postgresql+psycopg://${TRADEFLOW_DB_APP_USER:-tradeflow_app}:${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}@db:5432/tradeflow
+      TRADEFLOW_COOKIE_SECURE: "false"
+      TRADEFLOW_DOCUMENT_ROOT: /var/lib/tradeflow/documents
+      TRADEFLOW_DOCUMENT_OCR_LANGUAGES: '["eng"]'
+      TRADEFLOW_DOCUMENT_WORKER_ID: worker-1
+      TRADEFLOW_DOCUMENT_WORKER_POLL_SECONDS: "1.0"
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+    depends_on:
+      db:
+        condition: service_healthy
+  integration-worker:
+    user: "0:0"
+    healthcheck:
+      disable: true
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    command: ["python", "-m", "backend.app.integrations.worker"]
+    environment:
+      TRADEFLOW_ENVIRONMENT: development
+      TRADEFLOW_DATABASE_URL: postgresql+psycopg://${TRADEFLOW_DB_APP_USER:-tradeflow_app}:${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}@db:5432/tradeflow
+      TRADEFLOW_COOKIE_SECURE: "false"
+      TRADEFLOW_DOCUMENT_ROOT: /var/lib/tradeflow/documents
+      TRADEFLOW_INTEGRATION_ROOT: /var/lib/tradeflow/integrations
+      TRADEFLOW_INTEGRATION_SECRET_KEY: ${TRADEFLOW_INTEGRATION_SECRET_KEY:?set TRADEFLOW_INTEGRATION_SECRET_KEY}
+      TRADEFLOW_INTEGRATION_ALLOWED_HOSTS: '["supplier-api-sim", "supplier-sftp-sim"]'
+      TRADEFLOW_INTEGRATION_WORKER_ID: integration-worker-1
+      TRADEFLOW_INTEGRATION_WORKER_POLL_SECONDS: "2.0"
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+      - simulator_ssh:/var/lib/tradeflow/integrations/sim-ssh:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    ports: ["127.0.0.1:3020:3020"]
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:3021
+    depends_on: [backend]
+  supplier-api-sim:
+    profiles: ["simulators"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["uvicorn", "simulators.supplier_api.app:app", "--host", "0.0.0.0", "--port", "4021"]
+    ports: ["127.0.0.1:4021:4021"]
+    environment:
+      SIM_SUPPLIER_TOKEN: ${TRADEFLOW_SIM_SUPPLIER_TOKEN:-}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:-}
+    restart: "no"
+  supplier-sftp-sim:
+    profiles: ["simulators"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["python", "-m", "simulators.sftp_server.server"]
+    ports: ["127.0.0.1:4022:4022"]
+    environment:
+      SIM_SFTP_PASSWORD: ${TRADEFLOW_SIM_SFTP_PASSWORD:?set TRADEFLOW_SIM_SFTP_PASSWORD}
+      SIM_SFTP_USERNAME: supplier
+      SIM_SFTP_ROOT: /var/lib/tradeflow-sim/files
+      SIM_SFTP_HOST_KEY: /var/lib/tradeflow-sim/ssh/host_ed25519
+      SIM_SFTP_KNOWN_HOSTS: /var/lib/tradeflow-sim/ssh/known_hosts
+      SIM_SFTP_HOST_ENTRY: supplier-sftp-sim
+    volumes:
+      - simulator_ssh:/var/lib/tradeflow-sim/ssh
+    restart: "no"
+  erp-sim:
+    profiles: ["simulators"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["uvicorn", "simulators.erp_api.app:app", "--host", "0.0.0.0", "--port", "4023"]
+    ports: ["127.0.0.1:4023:4023"]
+    environment:
+      SIM_ERP_TOKEN: ${TRADEFLOW_SIM_ERP_TOKEN:-}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:-}
+    restart: "no"
+  carrier-api-sim:
+    profiles: ["simulators"]
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["uvicorn", "simulators.carrier_api.app:app", "--host", "0.0.0.0", "--port", "4024"]
+    ports: ["127.0.0.1:4024:4024"]
+    environment:
+      SIM_CARRIER_TOKEN: ${TRADEFLOW_SIM_CARRIER_TOKEN:-}
+      SIM_CONTROL_TOKEN: ${TRADEFLOW_SIM_CONTROL_TOKEN:-}
+    restart: "no"
+  operations-worker:
+    user: "0:0"
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    command: ["python", "-m", "backend.app.operations.worker"]
+    environment:
+      TRADEFLOW_ENVIRONMENT: development
+      TRADEFLOW_DATABASE_URL: postgresql+psycopg://${TRADEFLOW_DB_APP_USER:-tradeflow_app}:${TRADEFLOW_DB_APP_PASSWORD:?set TRADEFLOW_DB_APP_PASSWORD}@db:5432/tradeflow
+      TRADEFLOW_COOKIE_SECURE: "false"
+      TRADEFLOW_DOCUMENT_ROOT: /var/lib/tradeflow/documents
+      TRADEFLOW_INTEGRATION_ROOT: /var/lib/tradeflow/integrations
+      TRADEFLOW_INTEGRATION_SECRET_KEY: ${TRADEFLOW_INTEGRATION_SECRET_KEY:?set TRADEFLOW_INTEGRATION_SECRET_KEY}
+      TRADEFLOW_INTEGRATION_ALLOWED_HOSTS: '["supplier-api-sim", "carrier-api-sim", "erp-sim"]'
+      TRADEFLOW_OPERATIONS_WORKER_ID: operations-worker-1
+      TRADEFLOW_OPERATIONS_POLL_SECONDS: "5.0"
+      TRADEFLOW_SMTP_ENABLED: "true"
+      TRADEFLOW_SMTP_HOST: smtp-sink
+      TRADEFLOW_SMTP_PORT: "2525"
+      TRADEFLOW_SMTP_FROM: notifications@tradeflow.invalid
+      TRADEFLOW_SMTP_RECIPIENT_ALLOWLIST: '["tradeflow.invalid", "synthetic-1.invalid", "synthetic-2.invalid"]'
+      TRADEFLOW_RETENTION_DELETION_ENABLED: "false"
+      TRADEFLOW_BACKUP_STATE_PATH: /var/lib/tradeflow/backups/last-backup.json
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python -c "import os,sys,time;p='/tmp/tradeflow-ops.heartbeat';sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<120 else 1)"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    volumes:
+      - document_data:/var/lib/tradeflow/documents
+      - integration_data:/var/lib/tradeflow/integrations
+      - backup_data:/var/lib/tradeflow/backups
+    depends_on:
+      db:
+        condition: service_healthy
+  smtp-sink:
+    user: "0:0"
+    build:
+      context: .
+      dockerfile: infrastructure/docker/simulator.Dockerfile
+    command: ["python", "-m", "simulators.smtp_sink.app"]
+    environment:
+      SMTP_SINK_PORT: "2525"
+      SMTP_SINK_DIR: /var/lib/tradeflow/smtp-spool
+    volumes:
+      - smtp_spool:/var/lib/tradeflow/smtp-spool
+    restart: "no"
+volumes:
+  postgres_data:
+  document_data:
+  integration_data:
+  simulator_ssh:
+  smtp_spool:
+  backup_data:

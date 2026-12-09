@@ -1,0 +1,20 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["AWB reference"]
+  class n0 gate;
+  n1["Carrier webhook or poll"]
+  class n1 task;
+  n0 --> n1
+  n2["Verify and deduplicate"]
+  class n2 task;
+  n1 --> n2
+  n3["Normalize flight milestone"]
+  class n3 task;
+  n2 --> n3
+  n4["ETA and hold check"]
+  class n4 task;
+  n3 --> n4
+  n5["Logistics alert"]
+  class n5 gate;
+  n4 --> n5

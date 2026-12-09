@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "supplier_id": "SUP-TEST-1",
+  "as_of_utc": "2026-12-07T10:00:00Z",
+  "items": [
+    {
+      "supplier_sku": "V-100",
+      "description": "Synthetic valve",
+      "unit": "EA",
+      "unit_price": "12.50",
+      "currency": "USD",
+      "lead_days": 14,
+      "effective_date": "2026-12-07"
+    }
+  ],
+  "next_cursor": null
+}

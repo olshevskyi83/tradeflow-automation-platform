@@ -1,0 +1,7 @@
+# Evidence collection standard
+
+Evidence represents real execution only. Each artifact gets an `E-...` identifier or phase-specific identifier and a manifest row with UTC collection time, environment, Git commit SHA (or `uncommitted` explicitly), requirement IDs, command/workflow, actual result, relative path, SHA-256, and limitations. Evidence under `evidence/` is private and sanitized. Do not backdate, fabricate screenshots, metrics, logs, or acceptance.
+
+Capture browser screenshots from a running build with viewport/URL and actual timestamp. Save API request/response pairs with tokens and personal data redacted. Export structured application logs with correlation IDs. Save real Docker build and deployment logs, Alembic migration output, Pytest/Playwright results, OCR per-field benchmark tables with labeled ground truth, security scan output, performance measurement method and samples, backup/restore checks, and monitoring screenshots. Record Git revision and SHA-256 manifest after collection. A missing check remains `not run`, never `passed`.
+
+Before adding an artifact: inspect and remove secrets, tokens, private keys, live client documents, and unnecessary personal data. Avoid raw production logs. Use synthetic data labels for simulations. Keep one manifest per phase in `evidence/manifests/`, regenerate hashes after redaction, and link each final report claim to artifact IDs. CI can automate command logs and checksums; human review is required for redaction and interpretation.

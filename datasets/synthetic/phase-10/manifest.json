@@ -1,0 +1,69 @@
+{
+  "generated_by": "scripts/generate_phase10_ocr_dataset.py",
+  "seed": 20261130,
+  "files": [
+    {
+      "filename": "native-01.pdf",
+      "bytes": 1795,
+      "sha256": "69db27be3987452f6a3ec24cd658b4b44cf1f2a529180f84a7f99a01ff3e6843",
+      "kind": "native",
+      "language": "en"
+    },
+    {
+      "filename": "native-02.pdf",
+      "bytes": 1798,
+      "sha256": "e2c06435252d46f383c9628790556f7c3e5bb382e2dd84471eb6ed9bac2edefd",
+      "kind": "native",
+      "language": "en"
+    },
+    {
+      "filename": "clean-01.png",
+      "bytes": 151630,
+      "sha256": "1de19a1043fa18cf58fab96e7a9b20a349d1febb6bfd49fde4a8c314516a2b92",
+      "kind": "clean",
+      "language": "en"
+    },
+    {
+      "filename": "clean-02.png",
+      "bytes": 155278,
+      "sha256": "10036e9984ba25fb4e8d9d8e84bac431e0e19793afc98c9d97fe592e113ac30c",
+      "kind": "clean",
+      "language": "en"
+    },
+    {
+      "filename": "degraded-01.png",
+      "bytes": 85625,
+      "sha256": "a8ff76f97ec715c2b8722e6b2047e7ee3c051efc3df8c5f181a0341a5155ab40",
+      "kind": "degraded",
+      "language": "en"
+    },
+    {
+      "filename": "degraded-02.png",
+      "bytes": 75892,
+      "sha256": "fd22a49b8749092203b1bcfb315d63dcb6d608784ad305b3ae20d951896f1f0f",
+      "kind": "degraded",
+      "language": "en"
+    },
+    {
+      "filename": "degraded-03.png",
+      "bytes": 71662,
+      "sha256": "cc263bd10b4404f24dbf68301e188f495b4394440cfbe4c2f84690bc30517f46",
+      "kind": "degraded",
+      "language": "en"
+    },
+    {
+      "filename": "degraded-04.png",
+      "bytes": 62387,
+      "sha256": "4dc97b9e97aab913834155255ba2d5eeeee4a92e083687ed3528def136d422ce",
+      "kind": "degraded",
+      "language": "en"
+    },
+    {
+      "filename": "degraded-zh-01.png",
+      "bytes": 75523,
+      "sha256": "e782a225aa4525be6178f8f7410c13aa160ceca946375128ca01853d4af4c098",
+      "kind": "degraded",
+      "language": "zh-Hans"
+    }
+  ]
+}

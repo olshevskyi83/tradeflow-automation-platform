@@ -1,0 +1,9 @@
+# Phase 2 API conventions
+
+All business resources use `/api/v1`. Health remains at `/health/live` and `/health/ready` with hidden versioned aliases. OpenAPI and Swagger are enabled only by `TRADEFLOW_EXPOSE_API_DOCS`; production configuration rejects them. HTTP methods use GET for reads, POST for creation/actions, PUT for full updates or role assignment, PATCH for user partial updates, and DELETE for soft deactivation where exposed. A created resource returns 201, conflict 409, missing resource 404, unauthenticated 401, forbidden/CSRF 403, validation 422, and unavailable dependency 503.
+
+Errors use `{"error":{"code":"...","message":"...","correlation_id":"..."}}`. The same correlation ID is returned in `X-Correlation-ID`. Validation errors are deliberately summarized to avoid echoing sensitive request bodies. Integrity errors do not reveal SQL or constraint names. Lists return `items`, `limit`, and `offset`; limit is 1–100, default 25. Search is bounded and parameterized, with stable secondary ID sorting. Dates use ISO 8601 and timestamps include timezone; Decimal serializes as strings.
+
+Auth uses an HttpOnly session cookie plus `X-CSRF-Token` for mutations. Login accepts organization key, email and password; it returns a safe user projection, never a password hash or session token. The frontend reads the CSRF cookie for the header. See [authentication](../architecture/AUTHENTICATION_ARCHITECTURE.md). API routers validate input and authorization; business functions own mutation/audit transaction; SQLAlchemy models define constraints; `core/database.py` owns request sessions. There is no generic repository layer.
+
+The OpenAPI export in `evidence/api-samples/phase-02-openapi.json` is generated from the running app. It lists the exact endpoint inventory and schemas. Endpoints for integration, document, purchase order, shipment, and reporting permissions are intentionally absent in Phase 2.

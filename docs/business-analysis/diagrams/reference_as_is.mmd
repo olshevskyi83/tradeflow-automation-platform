@@ -1,0 +1,23 @@
+flowchart TB
+  classDef task fill:#eaf1f8,stroke:#346487,color:#10243f;
+  classDef gate fill:#dff4ee,stroke:#17866f,color:#10243f;
+  n0["Email inquiry"]
+  class n0 gate;
+  n1["Spreadsheet RFQ"]
+  class n1 task;
+  n0 --> n1
+  n2["Email approval"]
+  class n2 task;
+  n1 --> n2
+  n3["Template PO"]
+  class n3 task;
+  n2 --> n3
+  n4["Manual document copying"]
+  class n4 task;
+  n3 --> n4
+  n5["Carrier portal checks"]
+  class n5 task;
+  n4 --> n5
+  n6["Spreadsheet reconciliation and report"]
+  class n6 gate;
+  n5 --> n6

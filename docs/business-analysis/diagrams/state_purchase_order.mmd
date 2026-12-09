@@ -1,0 +1,33 @@
+stateDiagram-v2
+  state "Draft" as S0
+  state "Pending Approval" as S1
+  state "Approved" as S2
+  state "Sent" as S3
+  state "Awaiting Confirmation" as S4
+  state "Confirmed" as S5
+  state "Partially Confirmed" as S6
+  state "Discrepancy Detected" as S7
+  state "In Fulfillment" as S8
+  state "Shipped" as S9
+  state "Delivered" as S10
+  state "Closed" as S11
+  state "Cancelled" as S12
+  [*] --> S0
+  S0 --> S1: Submit request
+  S1 --> S0: Return for change
+  S1 --> S2: Approve
+  S2 --> S3: Dispatch accepted
+  S3 --> S4: Supplier delivery acknowledged
+  S4 --> S5: All lines accepted
+  S4 --> S6: Some lines accepted
+  S4 --> S7: Variance received
+  S6 --> S5: Remaining lines accepted
+  S6 --> S7: Variance unresolved
+  S7 --> S5: Amendment accepted
+  S5 --> S8: Supplier starts fulfilment
+  S8 --> S9: Dispatch proof received
+  S9 --> S10: Proof of delivery accepted
+  S10 --> S11: Close order
+  S0 --> S12: Cancel draft
+  S1 --> S12: Withdraw request
+  S2 --> S12: Cancel before dispatch

@@ -1,0 +1,239 @@
+{
+  "status": "reference design; not executed",
+  "records": [
+    {
+      "id": "BR-001",
+      "rule": "Canonical SKU is nonempty, normalized and unique per organization",
+      "severity": "error",
+      "failure_response": "Block line; mapping task",
+      "entities": "Product,SupplierProduct",
+      "requirements": "DOC-006 SUP-003",
+      "verification": "Invalid/duplicate SKU fixture"
+    },
+    {
+      "id": "BR-002",
+      "rule": "Supplier product ID maps to exactly one active canonical product per supplier",
+      "severity": "error",
+      "failure_response": "Quarantine ambiguous mapping",
+      "entities": "SupplierProduct,Product",
+      "requirements": "SUP-003 DOC-006",
+      "verification": "Conflicting crosswalk fixture"
+    },
+    {
+      "id": "BR-003",
+      "rule": "HS reference contains at least six numeric digits and approved jurisdiction extension format",
+      "severity": "warning",
+      "failure_response": "Require qualified human review; never auto-classify",
+      "entities": "Product,TradeDocument",
+      "requirements": "DOC-005 BPA-007",
+      "verification": "Malformed HS and human sign-off fixture"
+    },
+    {
+      "id": "BR-004",
+      "rule": "Ordered and invoiced quantities are positive Decimal values",
+      "severity": "error",
+      "failure_response": "Block approval or document release",
+      "entities": "QuotationLine,PurchaseOrderLine,CommercialInvoiceLine",
+      "requirements": "DOC-007 PRC-001",
+      "verification": "Zero/negative quantity fixture"
+    },
+    {
+      "id": "BR-005",
+      "rule": "Units are explicit and convertible only by an approved conversion table",
+      "severity": "error",
+      "failure_response": "Hold comparison",
+      "entities": "Product,PurchaseOrderLine,PackingListItem",
+      "requirements": "DOC-007 DOC-010",
+      "verification": "Incompatible unit fixture"
+    },
+    {
+      "id": "BR-006",
+      "rule": "Unit price is nonnegative Decimal with currency and source",
+      "severity": "error",
+      "failure_response": "Quarantine line",
+      "entities": "ProductPrice,QuotationLine,PurchaseOrderLine",
+      "requirements": "DOC-008 SUP-004",
+      "verification": "Negative/float price fixture"
+    },
+    {
+      "id": "BR-007",
+      "rule": "Financial arithmetic uses Decimal and declared rounding policy",
+      "severity": "error",
+      "failure_response": "Block calculated output",
+      "entities": "PurchaseOrder,CommercialInvoice,ReconciliationRecord",
+      "requirements": "FX-001 FX-003",
+      "verification": "Repeating-decimal edge fixture"
+    },
+    {
+      "id": "BR-008",
+      "rule": "PO and quote comparison uses an approved currency pair and dated rate",
+      "severity": "error",
+      "failure_response": "Hold comparison",
+      "entities": "SupplierQuotation,ExchangeRate",
+      "requirements": "FX-001 FX-002",
+      "verification": "Missing pair fixture"
+    },
+    {
+      "id": "BR-009",
+      "rule": "Rate must be positive and within approved freshness window",
+      "severity": "error",
+      "failure_response": "Hold conversion and alert finance",
+      "entities": "ExchangeRate,ReconciliationRecord",
+      "requirements": "FX-002 FX-003",
+      "verification": "Stale/zero rate fixture"
+    },
+    {
+      "id": "BR-010",
+      "rule": "PO total equals rounded sum of line quantity times unit price plus explicit charges",
+      "severity": "error",
+      "failure_response": "Block dispatch",
+      "entities": "PurchaseOrder,PurchaseOrderLine",
+      "requirements": "PRC-001 FX-003",
+      "verification": "Independent total calculation fixture"
+    },
+    {
+      "id": "BR-011",
+      "rule": "Commercial invoice subtotal, charges, tax fields and total reconcile by currency",
+      "severity": "error",
+      "failure_response": "Block approval",
+      "entities": "CommercialInvoice,CommercialInvoiceLine",
+      "requirements": "DOC-009 DOC-008",
+      "verification": "Incorrect invoice total fixture"
+    },
+    {
+      "id": "BR-012",
+      "rule": "Packing list quantity by SKU and unit reconciles to approved shipment allocation",
+      "severity": "error",
+      "failure_response": "Block release",
+      "entities": "PackingList,PackingListItem,Shipment",
+      "requirements": "DOC-010 DOC-007",
+      "verification": "Short/extra package fixture"
+    },
+    {
+      "id": "BR-013",
+      "rule": "Document source hash and external source ID detect exact duplicates",
+      "severity": "info",
+      "failure_response": "Link existing record; no second job",
+      "entities": "TradeDocument,IntegrationExecution",
+      "requirements": "DOC-001 DOC-002",
+      "verification": "Duplicate upload fixture"
+    },
+    {
+      "id": "BR-014",
+      "rule": "PO external dispatch uses unique organization, PO ID and revision key",
+      "severity": "error",
+      "failure_response": "Return existing dispatch result",
+      "entities": "PurchaseOrder,IntegrationExecution",
+      "requirements": "PRC-001 ORC-003",
+      "verification": "Repeated dispatch fixture"
+    },
+    {
+      "id": "BR-015",
+      "rule": "Supplier confirmation differences in price, quantity or date create a case",
+      "severity": "warning",
+      "failure_response": "Hold affected line until authorized decision",
+      "entities": "SupplierConfirmation,PurchaseOrderLine",
+      "requirements": "SUP-006 PRC-002",
+      "verification": "Price/quantity discrepancy fixture"
+    },
+    {
+      "id": "BR-016",
+      "rule": "Mandatory document fields follow client-approved template and jurisdiction",
+      "severity": "error",
+      "failure_response": "Queue review; no generated approval",
+      "entities": "TradeDocument,ExtractedField",
+      "requirements": "DOC-003 DOC-011",
+      "verification": "Missing origin/buyer fixture"
+    },
+    {
+      "id": "BR-017",
+      "rule": "Only allowed state transitions with current revision are accepted",
+      "severity": "error",
+      "failure_response": "Reject with conflict and audit attempt",
+      "entities": "PurchaseOrder,TradeDocument,Shipment,WorkflowExecution",
+      "requirements": "PRC-002 ORC-002",
+      "verification": "Invalid transition fixture"
+    },
+    {
+      "id": "BR-018",
+      "rule": "Approval actor has role and threshold authority and respects duty separation",
+      "severity": "error",
+      "failure_response": "Reject and security audit",
+      "entities": "Approval,User,Role",
+      "requirements": "BPA-003 SEC-003",
+      "verification": "Self/unauthorized approval fixture"
+    },
+    {
+      "id": "BR-019",
+      "rule": "Shipment milestone state never regresses on late event",
+      "severity": "warning",
+      "failure_response": "Store raw event; keep current normalized state",
+      "entities": "Shipment,ShipmentEvent",
+      "requirements": "SHP-004",
+      "verification": "Out-of-order event fixture"
+    },
+    {
+      "id": "BR-020",
+      "rule": "Carrier event ID is unique within carrier and tracking reference",
+      "severity": "info",
+      "failure_response": "Acknowledge duplicate without new milestone",
+      "entities": "ShipmentEvent,Carrier",
+      "requirements": "SHP-003 SHP-004",
+      "verification": "Duplicate webhook fixture"
+    },
+    {
+      "id": "BR-021",
+      "rule": "Out-of-order events preserve event and receipt UTC separately",
+      "severity": "warning",
+      "failure_response": "Recompute chronology without reversing accepted state",
+      "entities": "ShipmentEvent,Shipment",
+      "requirements": "SHP-004",
+      "verification": "Late event fixture"
+    },
+    {
+      "id": "BR-022",
+      "rule": "Material ETA change exceeds client-agreed threshold",
+      "severity": "warning",
+      "failure_response": "Create alert with old/new ETA and source",
+      "entities": "Shipment,LogisticsException",
+      "requirements": "SHP-007",
+      "verification": "ETA shift fixture"
+    },
+    {
+      "id": "BR-023",
+      "rule": "Transit elapsed time exceeds mode/lane policy",
+      "severity": "warning",
+      "failure_response": "Create delay case",
+      "entities": "Shipment,LogisticsException",
+      "requirements": "SHP-006",
+      "verification": "Delayed ocean/air fixture"
+    },
+    {
+      "id": "BR-024",
+      "rule": "Customs hold event always creates a blocking exception until authorized clearance",
+      "severity": "critical",
+      "failure_response": "Alert logistics/customs and block closure",
+      "entities": "Shipment,LogisticsException",
+      "requirements": "SHP-005 BPA-007",
+      "verification": "Customs hold/clearance fixture"
+    },
+    {
+      "id": "BR-025",
+      "rule": "Missing carrier update beyond mode-specific window creates monitoring case",
+      "severity": "warning",
+      "failure_response": "Poll fallback then escalate",
+      "entities": "Shipment,IntegrationExecution",
+      "requirements": "SHP-001 SHP-002",
+      "verification": "Silent carrier fixture"
+    },
+    {
+      "id": "BR-026",
+      "rule": "Every material change and exception disposition emits an append-only audit event",
+      "severity": "critical",
+      "failure_response": "Fail closed or queue durable audit intent",
+      "entities": "AuditEvent,WorkflowExecution",
+      "requirements": "PRC-003 OPS-001",
+      "verification": "Audit coverage fixture"
+    }
+  ]
+}

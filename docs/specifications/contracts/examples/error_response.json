@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Synthetic PO line has an unknown SKU",
+    "retryable": false,
+    "correlation_id": "CORR-TEST-1"
+  }
+}

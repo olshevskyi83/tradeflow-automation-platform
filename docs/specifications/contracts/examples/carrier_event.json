@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "carrier_id": "CARRIER-TEST-1",
+  "event_id": "EVT-TEST-1",
+  "mode": "OCEAN",
+  "tracking_ref": "CONT-TEST-1",
+  "event_code": "DEPARTED",
+  "event_at_utc": "2026-12-07T13:00:00Z",
+  "location": "Synthetic port",
+  "eta_utc": "2026-12-21T08:00:00Z"
+}

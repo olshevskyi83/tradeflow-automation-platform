@@ -1,0 +1,8 @@
+flowchart TD
+  B[Browser / React] --> R[React Router]
+  R --> S[SessionProvider]
+  S --> Q[TanStack Query]
+  Q --> C[Typed api client]
+  C --> V[Vite same-origin proxy]
+  V --> F[FastAPI on port 3021]
+  F --> P[(Persistent PostgreSQL)]

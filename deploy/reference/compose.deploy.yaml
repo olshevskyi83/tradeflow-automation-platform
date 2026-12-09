@@ -1,0 +1,15 @@
+# Reference-environment overlay (Phase 11).
+#
+# Applied after compose.prod.yaml and compose.prod.tls.yaml. The production stack publishes the
+# plain 8080 listener, which collides with an unrelated service on the reference host, so this
+# overlay replaces the published port list with a single loopback-bound TLS port. Nothing else in
+# the production stack changes: the container still serves 8080 (redirect) and 8443 (TLS).
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:${TRADEFLOW_DEPLOY_PORT:-8443}:8443"
+    # The web tier drops every capability, including DAC_OVERRIDE, while its nginx master keeps
+    # uid 0. Adding the deployment owner's group lets the master read the mode-0640 TLS material
+    # without making the private key world-readable or relaxing the capability drop.
+    group_add:
+      - "${TRADEFLOW_DEPLOY_GID:-1000}"

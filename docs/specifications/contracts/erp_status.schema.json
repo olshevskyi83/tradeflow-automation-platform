@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradeflow.example/schemas/erp_status/1.0",
+  "title": "TradeFlow reference erp_status 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tradeflow_po_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+    },
+    "erp_order_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+    },
+    "erp_revision": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "posted",
+        "cancelled",
+        "held"
+      ]
+    },
+    "updated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tradeflow_po_id",
+    "erp_order_id",
+    "erp_revision",
+    "status",
+    "updated_at_utc"
+  ]
+}
